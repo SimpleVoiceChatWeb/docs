@@ -35,7 +35,7 @@ Zum Deaktivieren `front` aus `modules.enabled` entfernen und neu starten. Das Ja
 
 ### Site-Bundle
 
-Das Modul liefert das Site-Bundle aus dem Jar: Landing unter `/`, Web-Client unter `/app/`, Doku unter `/docs/`, Tools unter `/tools/`. Das Bundle wird beim Build mit `SVCWEB_WEB_ASSETS_ZIP=<Pfad>` (oder `-PwebAssetsZip=<Pfad>`) eingebettet. Ohne eingebettete Assets antwortet das Modul mit `503`; alternativ ein entpacktes Bundle nach `plugins/SimpleVoiceChatWebFront/web/` legen und `static.bundle` auf dieses Verzeichnis setzen.
+Das Modul liefert das Site-Bundle aus dem Jar: Landing unter `/`, Web-Client unter `/app/`, Doku unter `/docs/`, Tools unter `/tools/`. Das Jar wird aus dem Repo `plugin-webserver` gebaut, das das Core-Repo als Geschwister-Checkout erwartet (`../plugin`, ein Composite Build liefert die SPI). Das Bundle wird beim Build mit `SVCWEB_WEB_ASSETS_ZIP=<Pfad>` (oder `-PwebAssetsZip=<Pfad>`) eingebettet. Ohne eingebettete Assets antwortet das Modul mit `503`; alternativ ein entpacktes Bundle nach `plugins/SimpleVoiceChatWebFront/web/` legen und `static.bundle` auf dieses Verzeichnis setzen.
 
 Das Bundle setzt den Wurzelpfad der Domain voraus (`/`, `/app/`, `/docs/`, `/tools/`). Ein Unterpfad wie `/voice/` wird nicht unterstützt.
 

@@ -35,7 +35,7 @@ To stop it, remove `front` from `modules.enabled` and restart. The jar may stay 
 
 ### Site bundle
 
-The module serves the site bundle from the jar: landing page at `/`, web client at `/app/`, docs at `/docs/`, tools at `/tools/`. The bundle is embedded at build time with `SVCWEB_WEB_ASSETS_ZIP=<path>` (or `-PwebAssetsZip=<path>`). Without bundled assets the module answers `503`; alternatively put an unpacked bundle into `plugins/SimpleVoiceChatWebFront/web/` and point `static.bundle` at that directory.
+The module serves the site bundle from the jar: landing page at `/`, web client at `/app/`, docs at `/docs/`, tools at `/tools/`. The jar is built from the `plugin-webserver` repository, which expects the core repository as a sibling checkout (`../plugin`, a composite build supplies the SPI). The bundle is embedded at build time with `SVCWEB_WEB_ASSETS_ZIP=<path>` (or `-PwebAssetsZip=<path>`). Without bundled assets the module answers `503`; alternatively put an unpacked bundle into `plugins/SimpleVoiceChatWebFront/web/` and point `static.bundle` at that directory.
 
 The bundle expects the domain root (`/`, `/app/`, `/docs/`, `/tools/`). A subpath such as `/voice/` is not supported.
 

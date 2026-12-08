@@ -19,7 +19,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="assets/css/main.css?v=7328722">
+    <link rel="stylesheet" href="assets/css/main.css?v=de7c727">
 </head>
 <body>
     <a href="#main-content" class="skip-link">Zum Hauptinhalt springen</a>
@@ -61,7 +61,7 @@
 <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
 <line x1="12" y1="19" x2="12" y2="22"/>
 </svg><span>SimpleVoiceChatWeb</span></a>
-            <p class="sidebar-version">Alpha · <a class="commit-badge" href="https://github.com/SimpleVoiceChatWeb/webend/commit/7328722" target="_blank" rel="noopener" title="SimpleVoiceChatWeb Dokumentation - Startseite: 7328722">7328722</a></p>
+            <p class="sidebar-version">Alpha · <a class="commit-badge" href="https://github.com/SimpleVoiceChatWeb/webend/commit/de7c727" target="_blank" rel="noopener" title="SimpleVoiceChatWeb Dokumentation - Startseite: de7c727">de7c727</a></p>
             <nav class="side-nav-wrap" aria-label="Auf dieser Seite">
 <p class="nav-label">Übersicht</p>
 <div class="side-nav">
@@ -137,7 +137,7 @@
 </ol>
 <p>Zum Deaktivieren <code>front</code> aus <code>modules.enabled</code> entfernen und neu starten. Das Jar darf in <code>plugins/</code> bleiben: Das Plugin wird geladen, bindet aber keine Ports. Erst das Löschen des Jars entfernt es vollständig.</p>
 <h3 id="site-bundle">Site-Bundle</h3>
-<p>Das Modul liefert das Site-Bundle aus dem Jar: Landing unter <code>/</code>, Web-Client unter <code>/app/</code>, Doku unter <code>/docs/</code>, Tools unter <code>/tools/</code>. Das Bundle wird beim Build mit <code>SVCWEB_WEB_ASSETS_ZIP=&lt;Pfad&gt;</code> (oder <code>-PwebAssetsZip=&lt;Pfad&gt;</code>) eingebettet. Ohne eingebettete Assets antwortet das Modul mit <code>503</code>; alternativ ein entpacktes Bundle nach <code>plugins/SimpleVoiceChatWebFront/web/</code> legen und <code>static.bundle</code> auf dieses Verzeichnis setzen.</p>
+<p>Das Modul liefert das Site-Bundle aus dem Jar: Landing unter <code>/</code>, Web-Client unter <code>/app/</code>, Doku unter <code>/docs/</code>, Tools unter <code>/tools/</code>. Das Jar wird aus dem Repo <code>plugin-webserver</code> gebaut, das das Core-Repo als Geschwister-Checkout erwartet (<code>../plugin</code>, ein Composite Build liefert die SPI). Das Bundle wird beim Build mit <code>SVCWEB_WEB_ASSETS_ZIP=&lt;Pfad&gt;</code> (oder <code>-PwebAssetsZip=&lt;Pfad&gt;</code>) eingebettet. Ohne eingebettete Assets antwortet das Modul mit <code>503</code>; alternativ ein entpacktes Bundle nach <code>plugins/SimpleVoiceChatWebFront/web/</code> legen und <code>static.bundle</code> auf dieses Verzeichnis setzen.</p>
 <p>Das Bundle setzt den Wurzelpfad der Domain voraus (<code>/</code>, <code>/app/</code>, <code>/docs/</code>, <code>/tools/</code>). Ein Unterpfad wie <code>/voice/</code> wird nicht unterstützt.</p>
 <h3 id="tls">TLS</h3>
 <p>Browser geben das Mikrofon nur in einem Secure Context frei; selbstsignierte Zertifikate reichen nicht. Verwende ein Zertifikat einer öffentlichen CA, zum Beispiel von deinem Hosting-Anbieter.</p>
@@ -212,6 +212,6 @@ ufw enable</code></pre>
             <ul id="toc"></ul>
         </nav>
     </div>
-    <script src="assets/js/main.js?v=7328722"></script>
+    <script src="assets/js/main.js?v=de7c727"></script>
 </body>
 </html>
