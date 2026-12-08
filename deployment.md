@@ -50,7 +50,16 @@ Browser geben das Mikrofon nur in einem Secure Context frei; selbstsignierte Zer
 
 Mit `https.enabled=false` liefert das Modul normales HTTP auf `https.port`, etwa hinter einem externen TLS-Terminator in einem privaten Netz.
 
-`GET /healthz` liefert JSON mit `status`, `static`, `https`, `cert` (Ablauf des Zertifikats) und `bundle` (Bundle-Commit, wenn bekannt).
+`GET /healthz` liefert JSON mit `status`, `static`, `https`, `core`, `cert` (Ablauf des Zertifikats) und `bundle` (Bundle-Commit, wenn bekannt). `core` ist `up`, wenn das Proxy-Ziel TCP-Verbindungen annimmt.
+
+### Signaling-Proxy
+
+Das Modul proxyt `proxy.websocketPath` (Default `/signaling`) an den Core unter `proxy.target` (Default `http://127.0.0.1:24454`), inklusive WebSocket-Upgrade. Static und Proxy sind unabhängig: Du kannst `static.enabled` deaktivieren und das Modul nur als TLS-terminierenden Proxy vor dem Core betreiben.
+
+- `X-Forwarded-For`, `X-Forwarded-Proto`, `X-Forwarded-Host` und `X-Forwarded-Port` werden immer überschrieben, damit der Core die echte Client-Adresse sieht statt eines gefälschten Headers.
+- WebSocket-Upgrades auf dem HTTP-Redirect-Listener werden mit `426` beantwortet statt mit einer Weiterleitung, weil Clients während eines Upgrades keinem Redirect folgen können.
+- `limits.trustForwardedFor` (Default `false`) nur aktivieren, wenn ein weiterer vertrauenswürdiger Proxy auf demselben Host läuft: Dann gilt der erste `X-Forwarded-For`-Eintrag als Client-Adresse, und nur bei Loopback-Peers.
+- `proxy.connectTimeoutSeconds` und `proxy.idleTimeoutSeconds` werden aus der Datei gelesen, haben derzeit aber keine Wirkung; Undertow bietet für diesen Aufbau keinen Timeout pro Ziel.
 
 ### Konfiguration
 
@@ -72,6 +81,11 @@ Datei: `plugins/SimpleVoiceChatWebFront/config.yml` (HOCON). Aufgeführt sind nu
 | `static.root` | `"web"` | Unterverzeichnis im Bundle (Classpath-Präfix oder Pfad unter `static.bundle`) |
 | `static.landingRedirect` | `"/app/"` | Weiterleitung für `/`; leer liefert `index.html` |
 | `static.spaFallback` | `true` | `/app/*` und `/tools/*` fallen auf ihre `index.html` zurück |
+| `proxy.target` | `"http://127.0.0.1:24454"` | Signaling-Ziel des Cores |
+| `proxy.websocketPath` | `"/signaling"` | Pfad, der an den Core weitergereicht wird |
+| `limits.maxRequestBytes` | `65536` | Größenlimit für Requests auf dem Proxy-Pfad (`413`) |
+| `limits.upgradesPerMinutePerIp` | `30` | WebSocket-Upgrades pro Client-IP und Minute (`429` mit `Retry-After: 60`; `0` = aus) |
+| `limits.trustForwardedFor` | `false` | `X-Forwarded-For` nur von Loopback-Peer übernehmen |
 
 ## Ports und Firewall
 

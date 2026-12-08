@@ -19,7 +19,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="assets/css/main.css?v=c5d1f25">
+    <link rel="stylesheet" href="assets/css/main.css?v=d519977">
 </head>
 <body>
     <a href="#main-content" class="skip-link">Zum Hauptinhalt springen</a>
@@ -61,7 +61,7 @@
 <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
 <line x1="12" y1="19" x2="12" y2="22"/>
 </svg><span>SimpleVoiceChatWeb</span></a>
-            <p class="sidebar-version">Alpha · <a class="commit-badge" href="https://github.com/SimpleVoiceChatWeb/webend/commit/c5d1f25" target="_blank" rel="noopener" title="SimpleVoiceChatWeb Dokumentation - Startseite: c5d1f25">c5d1f25</a></p>
+            <p class="sidebar-version">Alpha · <a class="commit-badge" href="https://github.com/SimpleVoiceChatWeb/webend/commit/d519977" target="_blank" rel="noopener" title="SimpleVoiceChatWeb Dokumentation - Startseite: d519977">d519977</a></p>
             <nav class="side-nav-wrap" aria-label="Auf dieser Seite">
 <p class="nav-label">Übersicht</p>
 <div class="side-nav">
@@ -148,10 +148,18 @@
 <li>Ports: <code>https.port</code> (Default <code>443</code>) und, mit <code>https.redirectHttp</code>, <code>acme.httpPort</code> (Default <code>80</code>) für die HTTP→HTTPS-Weiterleitung.</li>
 </ul>
 <p>Mit <code>https.enabled=false</code> liefert das Modul normales HTTP auf <code>https.port</code>, etwa hinter einem externen TLS-Terminator in einem privaten Netz.</p>
-<p><code>GET /healthz</code> liefert JSON mit <code>status</code>, <code>static</code>, <code>https</code>, <code>cert</code> (Ablauf des Zertifikats) und <code>bundle</code> (Bundle-Commit, wenn bekannt).</p>
+<p><code>GET /healthz</code> liefert JSON mit <code>status</code>, <code>static</code>, <code>https</code>, <code>core</code>, <code>cert</code> (Ablauf des Zertifikats) und <code>bundle</code> (Bundle-Commit, wenn bekannt). <code>core</code> ist <code>up</code>, wenn das Proxy-Ziel TCP-Verbindungen annimmt.</p>
+<h3 id="signaling-proxy">Signaling-Proxy</h3>
+<p>Das Modul proxyt <code>proxy.websocketPath</code> (Default <code>/signaling</code>) an den Core unter <code>proxy.target</code> (Default <code>http://127.0.0.1:24454</code>), inklusive WebSocket-Upgrade. Static und Proxy sind unabhängig: Du kannst <code>static.enabled</code> deaktivieren und das Modul nur als TLS-terminierenden Proxy vor dem Core betreiben.</p>
+<ul>
+<li><code>X-Forwarded-For</code>, <code>X-Forwarded-Proto</code>, <code>X-Forwarded-Host</code> und <code>X-Forwarded-Port</code> werden immer überschrieben, damit der Core die echte Client-Adresse sieht statt eines gefälschten Headers.</li>
+<li>WebSocket-Upgrades auf dem HTTP-Redirect-Listener werden mit <code>426</code> beantwortet statt mit einer Weiterleitung, weil Clients während eines Upgrades keinem Redirect folgen können.</li>
+<li><code>limits.trustForwardedFor</code> (Default <code>false</code>) nur aktivieren, wenn ein weiterer vertrauenswürdiger Proxy auf demselben Host läuft: Dann gilt der erste <code>X-Forwarded-For</code>-Eintrag als Client-Adresse, und nur bei Loopback-Peers.</li>
+<li><code>proxy.connectTimeoutSeconds</code> und <code>proxy.idleTimeoutSeconds</code> werden aus der Datei gelesen, haben derzeit aber keine Wirkung; Undertow bietet für diesen Aufbau keinen Timeout pro Ziel.</li>
+</ul>
 <h3 id="konfiguration">Konfiguration</h3>
 <p>Datei: <code>plugins/SimpleVoiceChatWebFront/config.yml</code> (HOCON). Aufgeführt sind nur Optionen, die das Modul liest.</p>
-<table><thead><tr><th>Option</th><th>Default</th><th>Beschreibung</th></tr></thead><tbody><tr><td><code>enabled</code></td><td><code>true</code></td><td>Modul überhaupt starten</td></tr><tr><td><code>https.enabled</code></td><td><code>true</code></td><td>TLS im Modul beenden</td></tr><tr><td><code>https.host</code></td><td><code>&quot;0.0.0.0&quot;</code></td><td>Bind-Adresse</td></tr><tr><td><code>https.port</code></td><td><code>443</code></td><td>HTTPS-Port (normaler HTTP-Port, wenn TLS aus ist)</td></tr><tr><td><code>https.keystore</code></td><td><code>&quot;tls/keystore.p12&quot;</code></td><td>PKCS12-Keystore, relativ zum Datenordner</td></tr><tr><td><code>https.keystorePassword</code></td><td><code>&quot;&quot;</code></td><td>Keystore-Passwort - besser die Umgebungsvariable</td></tr><tr><td><code>https.redirectHttp</code></td><td><code>true</code></td><td>HTTP auf dem zweiten Listener auf HTTPS umleiten</td></tr><tr><td><code>https.hsts</code></td><td><code>true</code></td><td><code>Strict-Transport-Security</code> senden</td></tr><tr><td><code>acme.httpPort</code></td><td><code>80</code></td><td>HTTP-Listener für die Weiterleitung (später auch ACME-Challenge-Port)</td></tr><tr><td><code>static.enabled</code></td><td><code>true</code></td><td>Site-Bundle ausliefern</td></tr><tr><td><code>static.bundle</code></td><td><code>&quot;classpath&quot;</code></td><td><code>classpath</code> oder ein Verzeichnis mit dem Bundle</td></tr><tr><td><code>static.root</code></td><td><code>&quot;web&quot;</code></td><td>Unterverzeichnis im Bundle (Classpath-Präfix oder Pfad unter <code>static.bundle</code>)</td></tr><tr><td><code>static.landingRedirect</code></td><td><code>&quot;/app/&quot;</code></td><td>Weiterleitung für <code>/</code>; leer liefert <code>index.html</code></td></tr><tr><td><code>static.spaFallback</code></td><td><code>true</code></td><td><code>/app/<em></code> und <code>/tools/</em></code> fallen auf ihre <code>index.html</code> zurück</td></tr></tbody></table>
+<table><thead><tr><th>Option</th><th>Default</th><th>Beschreibung</th></tr></thead><tbody><tr><td><code>enabled</code></td><td><code>true</code></td><td>Modul überhaupt starten</td></tr><tr><td><code>https.enabled</code></td><td><code>true</code></td><td>TLS im Modul beenden</td></tr><tr><td><code>https.host</code></td><td><code>&quot;0.0.0.0&quot;</code></td><td>Bind-Adresse</td></tr><tr><td><code>https.port</code></td><td><code>443</code></td><td>HTTPS-Port (normaler HTTP-Port, wenn TLS aus ist)</td></tr><tr><td><code>https.keystore</code></td><td><code>&quot;tls/keystore.p12&quot;</code></td><td>PKCS12-Keystore, relativ zum Datenordner</td></tr><tr><td><code>https.keystorePassword</code></td><td><code>&quot;&quot;</code></td><td>Keystore-Passwort - besser die Umgebungsvariable</td></tr><tr><td><code>https.redirectHttp</code></td><td><code>true</code></td><td>HTTP auf dem zweiten Listener auf HTTPS umleiten</td></tr><tr><td><code>https.hsts</code></td><td><code>true</code></td><td><code>Strict-Transport-Security</code> senden</td></tr><tr><td><code>acme.httpPort</code></td><td><code>80</code></td><td>HTTP-Listener für die Weiterleitung (später auch ACME-Challenge-Port)</td></tr><tr><td><code>static.enabled</code></td><td><code>true</code></td><td>Site-Bundle ausliefern</td></tr><tr><td><code>static.bundle</code></td><td><code>&quot;classpath&quot;</code></td><td><code>classpath</code> oder ein Verzeichnis mit dem Bundle</td></tr><tr><td><code>static.root</code></td><td><code>&quot;web&quot;</code></td><td>Unterverzeichnis im Bundle (Classpath-Präfix oder Pfad unter <code>static.bundle</code>)</td></tr><tr><td><code>static.landingRedirect</code></td><td><code>&quot;/app/&quot;</code></td><td>Weiterleitung für <code>/</code>; leer liefert <code>index.html</code></td></tr><tr><td><code>static.spaFallback</code></td><td><code>true</code></td><td><code>/app/<em></code> und <code>/tools/</em></code> fallen auf ihre <code>index.html</code> zurück</td></tr><tr><td><code>proxy.target</code></td><td><code>&quot;http://127.0.0.1:24454&quot;</code></td><td>Signaling-Ziel des Cores</td></tr><tr><td><code>proxy.websocketPath</code></td><td><code>&quot;/signaling&quot;</code></td><td>Pfad, der an den Core weitergereicht wird</td></tr><tr><td><code>limits.maxRequestBytes</code></td><td><code>65536</code></td><td>Größenlimit für Requests auf dem Proxy-Pfad (<code>413</code>)</td></tr><tr><td><code>limits.upgradesPerMinutePerIp</code></td><td><code>30</code></td><td>WebSocket-Upgrades pro Client-IP und Minute (<code>429</code> mit <code>Retry-After: 60</code>; <code>0</code> = aus)</td></tr><tr><td><code>limits.trustForwardedFor</code></td><td><code>false</code></td><td><code>X-Forwarded-For</code> nur von Loopback-Peer übernehmen</td></tr></tbody></table>
 
 </section>
 <section class="doc-section">
@@ -194,6 +202,6 @@ ufw enable</code></pre>
             <ul id="toc"></ul>
         </nav>
     </div>
-    <script src="assets/js/main.js?v=c5d1f25"></script>
+    <script src="assets/js/main.js?v=d519977"></script>
 </body>
 </html>

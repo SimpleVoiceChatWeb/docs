@@ -50,7 +50,16 @@ Browsers only grant microphone access in a secure context; self-signed certifica
 
 With `https.enabled=false` the module serves plain HTTP on `https.port`, for example behind an external TLS terminator on a private network.
 
-`GET /healthz` returns JSON with `status`, `static`, `https`, `cert` (certificate expiry) and `bundle` (bundle commit, when known).
+`GET /healthz` returns JSON with `status`, `static`, `https`, `core`, `cert` (certificate expiry) and `bundle` (bundle commit, when known). `core` is `up` when the proxy target accepts TCP connections.
+
+### Signaling proxy
+
+The module proxies `proxy.websocketPath` (default `/signaling`) to the core at `proxy.target` (default `http://127.0.0.1:24454`), including the WebSocket upgrade. Static serving and the proxy are independent: you can disable `static.enabled` and use the module only as a TLS-terminating proxy in front of the core.
+
+- `X-Forwarded-For`, `X-Forwarded-Proto`, `X-Forwarded-Host` and `X-Forwarded-Port` are always overwritten, so the core sees the real client address instead of a spoofed header.
+- WebSocket upgrades on the plain HTTP redirect listener are answered with `426` instead of a redirect, because clients cannot follow a redirect during an upgrade.
+- `limits.trustForwardedFor` (default `false`) should only be enabled when another trusted proxy runs on the same host: then the first `X-Forwarded-For` entry is used as the client address, and only for loopback peers.
+- `proxy.connectTimeoutSeconds` and `proxy.idleTimeoutSeconds` are read from the file but currently have no effect; Undertow offers no per-target timeout for this setup.
 
 ### Configuration
 
@@ -72,6 +81,11 @@ File: `plugins/SimpleVoiceChatWebFront/config.yml` (HOCON). Only options that th
 | `static.root` | `"web"` | Subdirectory inside the bundle (classpath prefix or path below `static.bundle`) |
 | `static.landingRedirect` | `"/app/"` | Redirect for `/`; empty serves `index.html` |
 | `static.spaFallback` | `true` | `/app/*` and `/tools/*` fall back to their `index.html` |
+| `proxy.target` | `"http://127.0.0.1:24454"` | Core signaling target |
+| `proxy.websocketPath` | `"/signaling"` | Path proxied to the core |
+| `limits.maxRequestBytes` | `65536` | Request size limit on the proxy path (`413`) |
+| `limits.upgradesPerMinutePerIp` | `30` | WebSocket upgrades per client IP and minute (`429` with `Retry-After: 60`; `0` = off) |
+| `limits.trustForwardedFor` | `false` | Accept `X-Forwarded-For` only from a loopback peer |
 
 ## Ports and firewall
 
