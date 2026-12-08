@@ -61,6 +61,17 @@ The module proxies `proxy.websocketPath` (default `/signaling`) to the core at `
 - `limits.trustForwardedFor` (default `false`) should only be enabled when another trusted proxy runs on the same host: then the first `X-Forwarded-For` entry is used as the client address, and only for loopback peers.
 - `proxy.connectTimeoutSeconds` and `proxy.idleTimeoutSeconds` are read from the file but currently have no effect; Undertow offers no per-target timeout for this setup.
 
+### ACME (Let's Encrypt)
+
+With `acme.enabled=true` the module obtains and renews the certificate itself, using the `http-01` challenge. Requirements: the domain points at this server and `acme.httpPort` (default `80`) is publicly reachable.
+
+- `acme.domain` (required) and `acme.altNames` are the names on the certificate. Wildcards are not supported with `http-01`.
+- **First start:** without a usable certificate the module only listens on `acme.httpPort`, serves the challenge and answers everything else with `503 certificate is being issued`. After issuance it binds HTTPS and the normal redirect applies.
+- **Renewal:** checked every 12 hours with jitter; the certificate is replaced when fewer than `acme.renewDaysBefore` days remain (default `30`). The new keystore is picked up without a restart, running sessions stay connected.
+- **Failures** keep the current certificate. Check the log and `/healthz` (`certState`: `ok`, `expiring`, `expired`, `missing`).
+- Set `acme.staging=true` while testing to use the Let's Encrypt staging environment (untrusted certificates, higher rate limits). `acme.directoryUrl` overrides the directory, for example for another CA.
+- The account key lives in `acme/account.p12` next to the keystore. Both files are written with `0600` permissions.
+
 ### Configuration
 
 File: `plugins/SimpleVoiceChatWebFront/config.yml` (HOCON). Only options that the module reads are listed.
@@ -75,7 +86,13 @@ File: `plugins/SimpleVoiceChatWebFront/config.yml` (HOCON). Only options that th
 | `https.keystorePassword` | `""` | Keystore password - prefer the environment variable |
 | `https.redirectHttp` | `true` | Redirect HTTP to HTTPS on the second listener |
 | `https.hsts` | `true` | Send `Strict-Transport-Security` |
-| `acme.httpPort` | `80` | HTTP listener for the redirect (also the future ACME challenge port) |
+| `acme.httpPort` | `80` | HTTP listener for the redirect and `http-01` challenges |
+| `acme.enabled` | `false` | Obtain and renew the certificate via ACME |
+| `acme.domain` | `""` | Primary name on the certificate (required when enabled) |
+| `acme.altNames` | `[]` | Additional names on the certificate |
+| `acme.staging` | `false` | Use the Let's Encrypt staging environment |
+| `acme.renewDaysBefore` | `30` | Renew when fewer days of validity remain |
+| `acme.directoryUrl` | `""` | ACME directory; empty = Let's Encrypt (staging when `acme.staging`) |
 | `static.enabled` | `true` | Serve the site bundle |
 | `static.bundle` | `"classpath"` | `classpath` or a directory containing the bundle |
 | `static.root` | `"web"` | Subdirectory inside the bundle (classpath prefix or path below `static.bundle`) |

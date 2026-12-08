@@ -61,6 +61,17 @@ Das Modul proxyt `proxy.websocketPath` (Default `/signaling`) an den Core unter 
 - `limits.trustForwardedFor` (Default `false`) nur aktivieren, wenn ein weiterer vertrauenswürdiger Proxy auf demselben Host läuft: Dann gilt der erste `X-Forwarded-For`-Eintrag als Client-Adresse, und nur bei Loopback-Peers.
 - `proxy.connectTimeoutSeconds` und `proxy.idleTimeoutSeconds` werden aus der Datei gelesen, haben derzeit aber keine Wirkung; Undertow bietet für diesen Aufbau keinen Timeout pro Ziel.
 
+### ACME (Let's Encrypt)
+
+Mit `acme.enabled=true` besorgt und erneuert das Modul das Zertifikat selbst, über die `http-01`-Challenge. Voraussetzung: Die Domain zeigt auf diesen Server und `acme.httpPort` (Default `80`) ist öffentlich erreichbar.
+
+- `acme.domain` (Pflicht) und `acme.altNames` sind die Namen auf dem Zertifikat. Wildcards werden mit `http-01` nicht unterstützt.
+- **Erster Start:** Ohne nutzbares Zertifikat lauscht das Modul nur auf `acme.httpPort`, liefert die Challenge aus und beantwortet alles andere mit `503 certificate is being issued`. Nach der Ausstellung bindet es HTTPS und die normale Weiterleitung greift.
+- **Erneuerung:** Prüfung alle 12 Stunden mit Jitter; ersetzt wird, wenn weniger als `acme.renewDaysBefore` Tage Restlaufzeit bleiben (Default `30`). Der neue Keystore wird ohne Neustart übernommen, laufende Sitzungen bleiben verbunden.
+- **Fehler** lassen das aktuelle Zertifikat aktiv. Prüfe das Log und `/healthz` (`certState`: `ok`, `expiring`, `expired`, `missing`).
+- Zum Testen `acme.staging=true` setzen (Let's-Encrypt-Staging: nicht vertrauenswürdige Zertifikate, höhere Rate-Limits). `acme.directoryUrl` überschreibt das Verzeichnis, etwa für eine andere CA.
+- Der Account-Schlüssel liegt in `acme/account.p12` neben dem Keystore. Beide Dateien werden mit `0600` geschrieben.
+
 ### Konfiguration
 
 Datei: `plugins/SimpleVoiceChatWebFront/config.yml` (HOCON). Aufgeführt sind nur Optionen, die das Modul liest.
@@ -75,7 +86,13 @@ Datei: `plugins/SimpleVoiceChatWebFront/config.yml` (HOCON). Aufgeführt sind nu
 | `https.keystorePassword` | `""` | Keystore-Passwort - besser die Umgebungsvariable |
 | `https.redirectHttp` | `true` | HTTP auf dem zweiten Listener auf HTTPS umleiten |
 | `https.hsts` | `true` | `Strict-Transport-Security` senden |
-| `acme.httpPort` | `80` | HTTP-Listener für die Weiterleitung (später auch ACME-Challenge-Port) |
+| `acme.httpPort` | `80` | HTTP-Listener für die Weiterleitung und `http-01`-Challenges |
+| `acme.enabled` | `false` | Zertifikat über ACME ausstellen und erneuern |
+| `acme.domain` | `""` | Hauptname auf dem Zertifikat (Pflicht bei Aktivierung) |
+| `acme.altNames` | `[]` | Weitere Namen auf dem Zertifikat |
+| `acme.staging` | `false` | Let's-Encrypt-Staging verwenden |
+| `acme.renewDaysBefore` | `30` | Erneuern, wenn weniger Tage Restlaufzeit bleiben |
+| `acme.directoryUrl` | `""` | ACME-Verzeichnis; leer = Let's Encrypt (Staging bei `acme.staging`) |
 | `static.enabled` | `true` | Site-Bundle ausliefern |
 | `static.bundle` | `"classpath"` | `classpath` oder ein Verzeichnis mit dem Bundle |
 | `static.root` | `"web"` | Unterverzeichnis im Bundle (Classpath-Präfix oder Pfad unter `static.bundle`) |
