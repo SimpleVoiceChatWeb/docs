@@ -74,6 +74,14 @@ Mit `acme.enabled=true` besorgt und erneuert das Modul das Zertifikat selbst, ü
 - Zum Testen `acme.staging=true` setzen (Let's-Encrypt-Staging: nicht vertrauenswürdige Zertifikate, höhere Rate-Limits). `acme.directoryUrl` überschreibt das Verzeichnis, etwa für eine andere CA.
 - Der Account-Schlüssel liegt in `acme/account.p12` neben dem Keystore. Beide Dateien werden mit `0600` geschrieben.
 
+### DNS-01-Hook
+
+Mit `acme.challengeType = "dns-01"` weist das Modul die Domain über DNS nach statt über HTTP. Das erlaubt auch Wildcard-Zertifikate und braucht keinen öffentlichen Port 80.
+
+Bei jeder Challenge ruft das Modul `acme.dns.hookScript` auf (relativ zum Datenordner oder absolut) und schreibt drei Zeilen auf stdin: den Record-Namen (`_acme-challenge.<domain>`), den TXT-Wert und die Aktion (`present` oder `cleanup`). Das Hook muss den TXT-Record anlegen bzw. entfernen und mit Code 0 enden. Nach `acme.dns.propagationSeconds` (Default `30`) lässt das Modul die CA prüfen und ruft den Hook danach immer mit `cleanup` auf.
+
+Wildcard-Namen (`*.example.com`) werden nur mit `dns-01` akzeptiert.
+
 ### Konfiguration
 
 Datei: `plugins/SimpleVoiceChatWebFront/config.yml` (HOCON). Aufgeführt sind nur Optionen, die das Modul liest.
@@ -95,6 +103,9 @@ Datei: `plugins/SimpleVoiceChatWebFront/config.yml` (HOCON). Aufgeführt sind nu
 | `acme.staging` | `false` | Let's-Encrypt-Staging verwenden |
 | `acme.renewDaysBefore` | `30` | Erneuern, wenn weniger Tage Restlaufzeit bleiben |
 | `acme.directoryUrl` | `""` | ACME-Verzeichnis; leer = Let's Encrypt (Staging bei `acme.staging`) |
+| `acme.challengeType` | `"http-01"` | `http-01` oder `dns-01` |
+| `acme.dns.hookScript` | `""` | Skript für TXT-Records (Pflicht bei `dns-01`) |
+| `acme.dns.propagationSeconds` | `30` | Wartezeit vor der CA-Prüfung |
 | `static.enabled` | `true` | Site-Bundle ausliefern |
 | `static.bundle` | `"classpath"` | `classpath` oder ein Verzeichnis mit dem Bundle |
 | `static.root` | `"web"` | Unterverzeichnis im Bundle (Classpath-Präfix oder Pfad unter `static.bundle`) |

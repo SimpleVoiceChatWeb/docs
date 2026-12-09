@@ -74,6 +74,14 @@ With `acme.enabled=true` the module obtains and renews the certificate itself, u
 - Set `acme.staging=true` while testing to use the Let's Encrypt staging environment (untrusted certificates, higher rate limits). `acme.directoryUrl` overrides the directory, for example for another CA.
 - The account key lives in `acme/account.p12` next to the keystore. Both files are written with `0600` permissions.
 
+### DNS-01 hook
+
+With `acme.challengeType = "dns-01"` the module proves the domain over DNS instead of HTTP. That also allows wildcard certificates and needs no public port 80.
+
+For every challenge the module runs `acme.dns.hookScript` (relative to the data directory or absolute) and writes three lines to its stdin: the record name (`_acme-challenge.<domain>`), the TXT value and the action (`present` or `cleanup`). The hook must create or remove the TXT record and exit with code 0. After `acme.dns.propagationSeconds` (default `30`) the module lets the CA validate and always calls the hook again with `cleanup`.
+
+Wildcard names (`*.example.com`) are only accepted with `dns-01`.
+
 ### Configuration
 
 File: `plugins/SimpleVoiceChatWebFront/config.yml` (HOCON). Only options that the module reads are listed.
@@ -95,6 +103,9 @@ File: `plugins/SimpleVoiceChatWebFront/config.yml` (HOCON). Only options that th
 | `acme.staging` | `false` | Use the Let's Encrypt staging environment |
 | `acme.renewDaysBefore` | `30` | Renew when fewer days of validity remain |
 | `acme.directoryUrl` | `""` | ACME directory; empty = Let's Encrypt (staging when `acme.staging`) |
+| `acme.challengeType` | `"http-01"` | `http-01` or `dns-01` |
+| `acme.dns.hookScript` | `""` | Script for TXT records (required with `dns-01`) |
+| `acme.dns.propagationSeconds` | `30` | Wait time before the CA validates |
 | `static.enabled` | `true` | Serve the site bundle |
 | `static.bundle` | `"classpath"` | `classpath` or a directory containing the bundle |
 | `static.root` | `"web"` | Subdirectory inside the bundle (classpath prefix or path below `static.bundle`) |
