@@ -29,6 +29,8 @@ modules {
 }
 ```
 
+Alternatively, the front jar can be obtained through `modules.autoDownload`; an enabled module is staged for the next restart.
+
 3. Restart the server. On first start the module writes `plugins/SimpleVoiceChatWebFront/config.yml` with defaults.
 
 To stop it, remove `front` from `modules.enabled` and restart. The jar may stay in `plugins/`: the plugin is loaded but binds no ports. Delete the jar to remove it completely.

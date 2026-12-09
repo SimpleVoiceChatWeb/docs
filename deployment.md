@@ -29,6 +29,8 @@ modules {
 }
 ```
 
+Alternativ kann das Front-Jar über `modules.autoDownload` bezogen werden; ein aktiviertes Modul wird für den nächsten Neustart bereitgestellt.
+
 3. Server neu starten. Beim ersten Start legt das Modul `plugins/SimpleVoiceChatWebFront/config.yml` mit Defaults an.
 
 Zum Deaktivieren `front` aus `modules.enabled` entfernen und neu starten. Das Jar darf in `plugins/` bleiben: Das Plugin wird geladen, bindet aber keine Ports. Erst das Löschen des Jars entfernt es vollständig.

@@ -19,7 +19,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="assets/css/main.css?v=7328722">
+    <link rel="stylesheet" href="assets/css/main.css?v=aa5353d">
 </head>
 <body>
     <a href="#main-content" class="skip-link">Zum Hauptinhalt springen</a>
@@ -61,7 +61,7 @@
 <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
 <line x1="12" y1="19" x2="12" y2="22"/>
 </svg><span>SimpleVoiceChatWeb</span></a>
-            <p class="sidebar-version">Alpha · <a class="commit-badge" href="https://github.com/SimpleVoiceChatWeb/webend/commit/7328722" target="_blank" rel="noopener" title="SimpleVoiceChatWeb Dokumentation - Startseite: 7328722">7328722</a></p>
+            <p class="sidebar-version">Alpha · <a class="commit-badge" href="https://github.com/SimpleVoiceChatWeb/webend/commit/aa5353d" target="_blank" rel="noopener" title="SimpleVoiceChatWeb Dokumentation - Startseite: aa5353d">aa5353d</a></p>
             <nav class="side-nav-wrap" aria-label="Auf dieser Seite">
 <p class="nav-label">Übersicht</p>
 <div class="side-nav">
@@ -125,8 +125,8 @@
 <h3 id="auth">Auth</h3>
 <table><thead><tr><th>Option</th><th>Default</th><th>Beschreibung</th></tr></thead><tbody><tr><td><code>auth.codeTtlSeconds</code></td><td><code>300</code></td><td>Gültigkeit des Einladungscodes (Sekunden)</td></tr><tr><td><code>auth.jwtTtlSeconds</code></td><td><code>86400</code></td><td>Gültigkeit des JWT (Sekunden)</td></tr><tr><td><code>auth.jwtSecret</code></td><td><code>&quot;&quot;</code></td><td>HS256-Secret - fester Wert erhält Sitzungen über Neustarts</td></tr></tbody></table>
 <h3 id="module">Module</h3>
-<table><thead><tr><th>Option</th><th>Default</th><th>Beschreibung</th></tr></thead><tbody><tr><td><code>modules.enabled</code></td><td><code>[]</code></td><td>Module, die aktiviert werden dürfen; derzeit nur front. Ein unbekannter Name wird nur geloggt.</td></tr></tbody></table>
-<p>Die Modul-Jars müssen vorerst manuell nach <code>plugins/</code> gelegt werden; automatisches Laden/Herunterladen folgt später.</p>
+<table><thead><tr><th>Option</th><th>Default</th><th>Beschreibung</th></tr></thead><tbody><tr><td><code>modules.enabled</code></td><td><code>[]</code></td><td>Module, die aktiviert werden dürfen; derzeit nur front. Ein unbekannter Name wird nur geloggt.</td></tr><tr><td><code>modules.autoDownload</code></td><td><code>true</code></td><td>Verfügbare Modul-Jars nach dem Serverstart herunterladen.</td></tr></tbody></table>
+<p>Downloads laufen in einem Hintergrundthread und landen unter <code>plugins/SimpleVoiceChatWeb/modules/</code>. SHA-256-Hashes aus <code>modules.lock.json</code> im Core-Jar sichern die Downloads ab. Entwickler-Builds enthalten eine leere Lock-Datei (<code>{&quot;modules&quot;: []}</code>) und laden daher nichts herunter. Für Releases müssen Core und <code>plugin-webserver</code> dasselbe <code>v*</code>-Tag verwenden, damit der Hash zum Front-Fat-Jar dieses Tags passt. Ist ein Modul in <code>modules.enabled</code> aktiviert, wird das verifizierte Jar nach <code>plugins/</code> kopiert und beim nächsten Neustart geladen; das Log meldet <code>staged for next start; restart required</code>. Zum Deaktivieren den Namen aus <code>modules.enabled</code> entfernen und neu starten; Dateien bleiben erhalten. Für private Releases kann <code>SVCWEB_MODULES_DOWNLOAD_TOKEN</code> als Bearer-Token gesetzt werden; fehlt es, wird nur eine Warnung geloggt und der Server startet normal. <code>/svcweb modules</code> zeigt <code>installed</code>, <code>enabled</code>, <code>loaded</code> und <code>restartRequired</code>.</p>
 <h3 id="peerjs">PeerJS</h3>
 <table><thead><tr><th>Option</th><th>Default</th><th>Beschreibung</th></tr></thead><tbody><tr><td><code>peerjs.enabled</code></td><td><code>true</code></td><td>Standardmäßig aktiv; <code>false</code> schaltet den PeerJS-Invite-Pfad ab</td></tr><tr><td><code>peerjs.scheme</code></td><td><code>&quot;wss&quot;</code></td><td><code>wss</code> oder <code>ws</code></td></tr><tr><td><code>peerjs.host</code></td><td><code>&quot;0.peerjs.com&quot;</code></td><td>PeerServer-Host</td></tr><tr><td><code>peerjs.port</code></td><td><code>443</code></td><td>PeerServer-Port</td></tr><tr><td><code>peerjs.path</code></td><td><code>&quot;/&quot;</code></td><td>PeerServer-Pfad</td></tr><tr><td><code>peerjs.key</code></td><td><code>&quot;peerjs&quot;</code></td><td>PeerServer-Key</td></tr><tr><td><code>peerjs.token</code></td><td><code>&quot;&quot;</code></td><td>Leer = zufälliges Signaling-Token</td></tr></tbody></table>
 <p>Mit <code>peerjs.enabled=true</code> werden Einladungscodes über den konfigurierten PeerServer vermittelt (Default <code>0.peerjs.com</code>); wer das nicht will, setzt <code>peerjs.enabled=false</code> und nutzt den Direktmodus über <code>web.signalingUrl</code>.</p>
@@ -179,6 +179,6 @@ VITE_PEERJS_KEY=peerjs</code></pre>
             <ul id="toc"></ul>
         </nav>
     </div>
-    <script src="assets/js/main.js?v=7328722"></script>
+    <script src="assets/js/main.js?v=aa5353d"></script>
 </body>
 </html>
