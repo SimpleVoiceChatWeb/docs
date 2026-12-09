@@ -29,7 +29,7 @@ modules {
 }
 ```
 
-Alternatively, the front jar can be obtained through `modules.autoDownload`; an enabled module is staged for the next restart.
+Alternatively, enable `modules.autoDownload` or run `/svcweb modules download` (admin) to fetch the front jar; an enabled module is staged for the next restart.
 
 3. Restart the server. On first start the module writes `plugins/SimpleVoiceChatWebFront/config.yml` with defaults.
 

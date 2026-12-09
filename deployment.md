@@ -29,7 +29,7 @@ modules {
 }
 ```
 
-Alternativ kann das Front-Jar über `modules.autoDownload` bezogen werden; ein aktiviertes Modul wird für den nächsten Neustart bereitgestellt.
+Alternativ kann das Front-Jar über `modules.autoDownload` oder manuell mit `/svcweb modules download` (Admin) bezogen werden; ein aktiviertes Modul wird für den nächsten Neustart bereitgestellt.
 
 3. Server neu starten. Beim ersten Start legt das Modul `plugins/SimpleVoiceChatWebFront/config.yml` mit Defaults an.
 
