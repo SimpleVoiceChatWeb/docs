@@ -29,7 +29,7 @@ modules {
 }
 ```
 
-Alternativ kann das Front-Jar über `modules.autoDownload` oder manuell mit `/svcweb modules download` (Admin) bezogen werden; ein aktiviertes Modul wird für den nächsten Neustart bereitgestellt.
+Baue das Jar aus dem Repo `plugin-webserver` (oder nutze ein eigenes Release) und lege es manuell nach `plugins/`. `modules.autoDownload` und `/svcweb modules download` beziehen nur GitHub-Releases: Bei privaten Repositories ist dafür `SVCWEB_MODULES_DOWNLOAD_TOKEN` nötig; ohne öffentliches Release ist die manuelle Installation der normale Weg. Ein aktiviertes Modul wird für den nächsten Neustart bereitgestellt.
 
 3. Server neu starten. Beim ersten Start legt das Modul `plugins/SimpleVoiceChatWebFront/config.yml` mit Defaults an.
 
