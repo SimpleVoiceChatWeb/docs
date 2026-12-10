@@ -38,3 +38,7 @@ Beide Werkzeuge sind statische Dateien. Die geöffnete Config liest der Browser 
 ## Grenzen
 
 Das Schema bildet die Optionen der aktuellen Plugin-Version ab. Kommt ein Schlüssel hinzu, bleibt er erhalten, wird aber erst nach einem Schema-Update beschriftet. Die erzeugten Firewall-Regeln sind ein Ausgangspunkt – prüfe sie gegen dein eigenes Firewall-Setup, bevor du sie anwendest.
+
+## Config-Diff und Log-Analyse
+
+Der Config-Diff unter [Werkzeuge → Config-Diff](/tools/#/diff) vergleicht HOCON-Dateien nach Schlüsselpfad, nutzt Feldnamen und Hilfetexte des Editors und lässt unbekannte Schlüssel sichtbar. Config B kann kopiert oder heruntergeladen werden. Die Log-Analyse unter [Werkzeuge → Log-Analyse](/tools/#/logs) erkennt ausgewählte Meldungen aus Core- und Front-Quellcode (TLS, Anmeldung, Netzwerk, Module, ACME und Sonstiges). Sie zeigt Treffer mit Erklärung und Lösung; unbekannte Zeilen bleiben unverändert unter „Unbekannt / Rest“. Beide Funktionen arbeiten nur im Browser.

@@ -38,3 +38,7 @@ Both tools are static files. The config file you open is read with the browser's
 ## Limits
 
 The schema mirrors the options of the current plugin release. If a release adds a key, the editor keeps it but cannot label it until the schema is updated. The generated firewall rules are a starting point - review them against your own firewall setup before applying them.
+
+## Config diff and log analysis
+
+[Tools → Config diff](/tools/#/diff) compares HOCON files by key path, uses the editor schema for labels and help, and keeps unknown keys visible. Config B can be copied or downloaded. [Tools → Log analysis](/tools/#/logs) recognizes selected messages from the core and front source (TLS, authentication, network, modules, ACME and other). It shows each match with an explanation and suggested fix; unknown lines remain under “Unknown / remaining”. Both tools run in the browser only.
