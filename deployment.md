@@ -138,6 +138,28 @@ Direktes WebRTC funktioniert in den meisten Fällen ohne Relay, besonders wenn d
 
 Das Credential wird beim ersten Start erzeugt und in `turn-credentials.txt` (0600) gespeichert. `SVCWEB_TURN_CREDENTIAL` überschreibt es, `auth.username` ist standardmäßig `svcweb`. Das Credential wird nie geloggt.
 
+### Konfiguration
+
+Datei: `plugins/SimpleVoiceChatWebTurn/config.yml` (HOCON), wird beim ersten Start mit Defaults angelegt.
+
+| Option | Default | Beschreibung |
+|--------|---------|--------------|
+| `enabled` | `true` | coturn überhaupt starten (zusätzlich `turn` in `modules.enabled` nötig) |
+| `turnserverPath` | `"turnserver"` | coturn-Binary (PATH oder absoluter Pfad) |
+| `publicIp` | `""` | Öffentliche IP in den Relay-Adressen (**Pflicht**) |
+| `privateIp` | `""` | Lokale IP hinter NAT; dann `external-ip=<publicIp>/<privateIp>` und `relay-ip=<privateIp>` |
+| `listenPort` | `3478` | TURN-Listener (UDP und/oder TCP) |
+| `tlsListenPort` | `5349` | TLS-Listener; `0` deaktiviert ihn |
+| `tlsCertFile` | `""` | Zertifikat für den TLS-Listener (Pflicht für `turns:`) |
+| `tlsKeyFile` | `""` | Privater Schlüssel für den TLS-Listener (Pflicht für `turns:`) |
+| `relayPortRange` | `"49152-65535"` | UDP-Relay-Portbereich (`a-b`) |
+| `enableUdp` / `enableTcp` | `true` | Den jeweiligen Client-Listener aktivieren |
+| `auth.username` | `"svcweb"` | TURN-Benutzername (kein `:`) |
+| `auth.credential` | `""` | Credential; leer = generiert, Env gewinnt |
+| `logLevel` | `"normal"` | coturn-Log-Level |
+
+`turns:`-URLs werden nur beworben, wenn beide TLS-Dateien gesetzt sind. Der Provider wird erst nach erfolgreichem coturn-Start registriert, damit ein fehlgeschlagener Start keine unbrauchbaren Relay-Einstellungen ausgibt.
+
 ### Eigenen oder externen coturn ohne Modul
 
 Du kannst coturn auch selbst betreiben (oder ein vorhandenes Relay nutzen) und direkt im Core konfigurieren:

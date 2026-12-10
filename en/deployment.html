@@ -19,7 +19,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../assets/css/main.css?v=f570f3c">
+    <link rel="stylesheet" href="../assets/css/main.css?v=547c7ee">
 </head>
 <body>
     <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -61,7 +61,7 @@
 <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
 <line x1="12" y1="19" x2="12" y2="22"/>
 </svg><span>SimpleVoiceChatWeb</span></a>
-            <p class="sidebar-version">Alpha · <a class="commit-badge" href="https://github.com/SimpleVoiceChatWeb/webend/commit/f570f3c" target="_blank" rel="noopener" title="SimpleVoiceChatWeb documentation - home: f570f3c">f570f3c</a></p>
+            <p class="sidebar-version">Alpha · <a class="commit-badge" href="https://github.com/SimpleVoiceChatWeb/webend/commit/547c7ee" target="_blank" rel="noopener" title="SimpleVoiceChatWeb documentation - home: 547c7ee">547c7ee</a></p>
             <nav class="side-nav-wrap" aria-label="On this page">
 <p class="nav-label">Guide</p>
 <div class="side-nav">
@@ -195,6 +195,10 @@
 <li>Open the ports listed above. The browser then gets <code>turn:&lt;publicIp&gt;:3478?transport=udp|tcp</code> (and <code>turns:</code> with TLS) as ICE servers.</li>
 </ol>
 <p>The credential is generated on first start and stored in <code>turn-credentials.txt</code> (0600). <code>SVCWEB_TURN_CREDENTIAL</code> overrides it, <code>auth.username</code> defaults to <code>svcweb</code>. The credential is never logged.</p>
+<h3 id="configuration">Configuration</h3>
+<p>File: <code>plugins/SimpleVoiceChatWebTurn/config.yml</code> (HOCON), written with defaults on first start.</p>
+<table><thead><tr><th>Option</th><th>Default</th><th>Description</th></tr></thead><tbody><tr><td><code>enabled</code></td><td><code>true</code></td><td>Start coturn at all (also requires <code>turn</code> in <code>modules.enabled</code>)</td></tr><tr><td><code>turnserverPath</code></td><td><code>&quot;turnserver&quot;</code></td><td>coturn binary (PATH or absolute path)</td></tr><tr><td><code>publicIp</code></td><td><code>&quot;&quot;</code></td><td>Public IP advertised in relayed addresses (<strong>required</strong>)</td></tr><tr><td><code>privateIp</code></td><td><code>&quot;&quot;</code></td><td>Local IP behind NAT; then <code>external-ip=&lt;publicIp&gt;/&lt;privateIp&gt;</code> and <code>relay-ip=&lt;privateIp&gt;</code></td></tr><tr><td><code>listenPort</code></td><td><code>3478</code></td><td>TURN listener (UDP and/or TCP)</td></tr><tr><td><code>tlsListenPort</code></td><td><code>5349</code></td><td>TLS listener; <code>0</code> disables it</td></tr><tr><td><code>tlsCertFile</code></td><td><code>&quot;&quot;</code></td><td>Certificate for the TLS listener (required for <code>turns:</code>)</td></tr><tr><td><code>tlsKeyFile</code></td><td><code>&quot;&quot;</code></td><td>Private key for the TLS listener (required for <code>turns:</code>)</td></tr><tr><td><code>relayPortRange</code></td><td><code>&quot;49152-65535&quot;</code></td><td>UDP relay port range (<code>a-b</code>)</td></tr><tr><td><code>enableUdp</code> / <code>enableTcp</code></td><td><code>true</code></td><td>Enable the respective client listener</td></tr><tr><td><code>auth.username</code></td><td><code>&quot;svcweb&quot;</code></td><td>TURN username (no <code>:</code>)</td></tr><tr><td><code>auth.credential</code></td><td><code>&quot;&quot;</code></td><td>Credential; empty = generated, env wins</td></tr><tr><td><code>logLevel</code></td><td><code>&quot;normal&quot;</code></td><td>coturn log level</td></tr></tbody></table>
+<p><code>turns:</code> URLs are only advertised when both TLS files are set. The provider is registered only after coturn started successfully, so a failed start never hands out unusable relay settings.</p>
 <h3 id="own-or-external-coturn-without-the-module">Own or external coturn without the module</h3>
 <p>You can also run coturn yourself (or use an existing relay) and configure it directly in the core:</p>
 <table><thead><tr><th>Option</th><th>Default</th><th>Description</th></tr></thead><tbody><tr><td><code>turn.enabled</code></td><td><code>false</code></td><td>Use the following TURN settings for browsers</td></tr><tr><td><code>turn.urls</code></td><td><code>[]</code></td><td>TURN URLs, e.g. <code>turn:voice.example.com:3478?transport=udp</code></td></tr><tr><td><code>turn.username</code></td><td><code>&quot;&quot;</code></td><td>TURN username</td></tr><tr><td><code>turn.credential</code></td><td><code>&quot;&quot;</code></td><td>TURN credential</td></tr></tbody></table>
@@ -241,6 +245,6 @@ ufw enable</code></pre>
             <ul id="toc"></ul>
         </nav>
     </div>
-    <script src="../assets/js/main.js?v=f570f3c"></script>
+    <script src="../assets/js/main.js?v=547c7ee"></script>
 </body>
 </html>
