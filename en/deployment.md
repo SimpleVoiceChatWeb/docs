@@ -82,6 +82,14 @@ For every challenge the module runs `acme.dns.hookScript` (relative to the data 
 
 Wildcard names (`*.example.com`) are only accepted with `dns-01`.
 
+### TLS-ALPN-01
+
+With `acme.challengeType = "tls-alpn-01"` the module proves the domain over TLS instead of HTTP or DNS (RFC 8737). It needs **port 443** publicly reachable; port 80 is not required.
+
+- During a cold start the HTTPS listener answers **every** handshake with the self-signed challenge certificate (including the `acmeIdentifier` extension the CA expects). After issuance the normal certificate takes over.
+- `acme.altNames` works the same as with `http-01`; wildcards are **not** supported with `tls-alpn-01`.
+- The challenge certificate is only for the CA and is not trusted by browsers.
+
 ### Configuration
 
 File: `plugins/SimpleVoiceChatWebFront/config.yml` (HOCON). Only options that the module reads are listed.
@@ -103,7 +111,7 @@ File: `plugins/SimpleVoiceChatWebFront/config.yml` (HOCON). Only options that th
 | `acme.staging` | `false` | Use the Let's Encrypt staging environment |
 | `acme.renewDaysBefore` | `30` | Renew when fewer days of validity remain |
 | `acme.directoryUrl` | `""` | ACME directory; empty = Let's Encrypt (staging when `acme.staging`) |
-| `acme.challengeType` | `"http-01"` | `http-01` or `dns-01` |
+| `acme.challengeType` | `"http-01"` | `http-01`, `dns-01` or `tls-alpn-01` |
 | `acme.dns.hookScript` | `""` | Script for TXT records (required with `dns-01`) |
 | `acme.dns.propagationSeconds` | `30` | Wait time before the CA validates |
 | `static.enabled` | `true` | Serve the site bundle |
