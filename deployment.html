@@ -19,7 +19,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="assets/css/main.css?v=d3754f4">
+    <link rel="stylesheet" href="assets/css/main.css?v=f570f3c">
 </head>
 <body>
     <a href="#main-content" class="skip-link">Zum Hauptinhalt springen</a>
@@ -61,7 +61,7 @@
 <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
 <line x1="12" y1="19" x2="12" y2="22"/>
 </svg><span>SimpleVoiceChatWeb</span></a>
-            <p class="sidebar-version">Alpha · <a class="commit-badge" href="https://github.com/SimpleVoiceChatWeb/webend/commit/d3754f4" target="_blank" rel="noopener" title="SimpleVoiceChatWeb Dokumentation - Startseite: d3754f4">d3754f4</a></p>
+            <p class="sidebar-version">Alpha · <a class="commit-badge" href="https://github.com/SimpleVoiceChatWeb/webend/commit/f570f3c" target="_blank" rel="noopener" title="SimpleVoiceChatWeb Dokumentation - Startseite: f570f3c">f570f3c</a></p>
             <nav class="side-nav-wrap" aria-label="Auf dieser Seite">
 <p class="nav-label">Übersicht</p>
 <div class="side-nav">
@@ -178,6 +178,30 @@
 
 </section>
 <section class="doc-section">
+<h2 id="turn-relay">TURN-Relay</h2>
+<p>Direktes WebRTC funktioniert in den meisten Fällen ohne Relay, besonders wenn der Server eine öffentliche IP hat. <strong>TURN</strong> brauchst du nur, wenn Spieler hinter restriktiven NATs sitzen (CGNAT, symmetrisches NAT) oder ihr Netz UDP sperrt.</p>
+<p><code>SimpleVoiceChatWebTurn</code> ist ein optionales Paper-Plugin, das <strong>coturn</strong> auf dem Minecraft-Server betreibt und überwacht. Es schreibt die coturn-Konfiguration, erzeugt Zugangsdaten, startet den Prozess bei Fehlern neu und übergibt die Relay-Einstellungen über <code>TurnInfoProvider</code> an den Core, damit Browser die ICE-Server automatisch erhalten.</p>
+<h3 id="voraussetzungen">Voraussetzungen</h3>
+<ul>
+<li>coturn auf dem Host installiert, z. B. <code>apt install coturn</code> (das Modul verwaltet den Prozess, es enthält selbst kein Relay).</li>
+<li>Eine <strong>öffentliche IP</strong> auf dem Server (<code>publicIp</code> in der Modul-Config).</li>
+<li>Offene Ports: <code>3478</code> UDP/TCP für TURN, optional <code>5349</code> TCP für TLS und die <strong>Relay-Range</strong> <code>49152-65535</code> UDP (konfigurierbar).</li>
+</ul>
+<h3 id="einrichtung">Einrichtung</h3>
+<ol>
+<li><code>SimpleVoiceChatWebTurn-&lt;version&gt;.jar</code> nach <code>plugins/</code> legen.</li>
+<li><code>turn</code> zu <code>modules.enabled</code> in <code>plugins/SimpleVoiceChatWeb/config.yml</code> hinzufügen und neu starten.</li>
+<li><code>publicIp</code> in <code>plugins/SimpleVoiceChatWebTurn/config.yml</code> setzen. Ohne diesen Wert startet das Modul coturn nicht.</li>
+<li>Die oben genannten Ports öffnen. Der Browser erhält dann <code>turn:&lt;publicIp&gt;:3478?transport=udp|tcp</code> (und <code>turns:</code> mit TLS) als ICE-Server.</li>
+</ol>
+<p>Das Credential wird beim ersten Start erzeugt und in <code>turn-credentials.txt</code> (0600) gespeichert. <code>SVCWEB_TURN_CREDENTIAL</code> überschreibt es, <code>auth.username</code> ist standardmäßig <code>svcweb</code>. Das Credential wird nie geloggt.</p>
+<h3 id="eigenen-oder-externen-coturn-ohne-modul">Eigenen oder externen coturn ohne Modul</h3>
+<p>Du kannst coturn auch selbst betreiben (oder ein vorhandenes Relay nutzen) und direkt im Core konfigurieren:</p>
+<table><thead><tr><th>Option</th><th>Default</th><th>Beschreibung</th></tr></thead><tbody><tr><td><code>turn.enabled</code></td><td><code>false</code></td><td>Die folgenden TURN-Einstellungen für Browser verwenden</td></tr><tr><td><code>turn.urls</code></td><td><code>[]</code></td><td>TURN-URLs, z. B. <code>turn:voice.example.com:3478?transport=udp</code></td></tr><tr><td><code>turn.username</code></td><td><code>&quot;&quot;</code></td><td>TURN-Benutzername</td></tr><tr><td><code>turn.credential</code></td><td><code>&quot;&quot;</code></td><td>TURN-Credential</td></tr></tbody></table>
+<p>Ein registrierter <code>TurnInfoProvider</code> (z. B. vom TURN-Modul) hat Vorrang vor diesen Werten. Ohne jede TURN-Konfiguration nutzt der Client nur einen öffentlichen STUN-Server.</p>
+
+</section>
+<section class="doc-section">
 <h2 id="ports-und-firewall">Ports und Firewall</h2>
 <table><thead><tr><th>Port</th><th>Protokoll</th><th>Zweck</th></tr></thead><tbody><tr><td>25565</td><td>TCP</td><td>Minecraft Game</td></tr><tr><td>24454</td><td>TCP</td><td>WebSocket-Signaling (<code>wss://</code>)</td></tr><tr><td>24454</td><td>UDP</td><td>SVC Voice</td></tr><tr><td>443</td><td>TCP (ausgehend)</td><td>PeerJS-Signalisierung</td></tr></tbody></table>
 <pre data-lang="bash"><code class="language-bash"># UFW Beispiel
@@ -217,6 +241,6 @@ ufw enable</code></pre>
             <ul id="toc"></ul>
         </nav>
     </div>
-    <script src="assets/js/main.js?v=d3754f4"></script>
+    <script src="assets/js/main.js?v=f570f3c"></script>
 </body>
 </html>

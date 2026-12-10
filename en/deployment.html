@@ -19,7 +19,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../assets/css/main.css?v=d3754f4">
+    <link rel="stylesheet" href="../assets/css/main.css?v=f570f3c">
 </head>
 <body>
     <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -61,7 +61,7 @@
 <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
 <line x1="12" y1="19" x2="12" y2="22"/>
 </svg><span>SimpleVoiceChatWeb</span></a>
-            <p class="sidebar-version">Alpha · <a class="commit-badge" href="https://github.com/SimpleVoiceChatWeb/webend/commit/d3754f4" target="_blank" rel="noopener" title="SimpleVoiceChatWeb documentation - home: d3754f4">d3754f4</a></p>
+            <p class="sidebar-version">Alpha · <a class="commit-badge" href="https://github.com/SimpleVoiceChatWeb/webend/commit/f570f3c" target="_blank" rel="noopener" title="SimpleVoiceChatWeb documentation - home: f570f3c">f570f3c</a></p>
             <nav class="side-nav-wrap" aria-label="On this page">
 <p class="nav-label">Guide</p>
 <div class="side-nav">
@@ -178,6 +178,30 @@
 
 </section>
 <section class="doc-section">
+<h2 id="turn-relay">TURN relay</h2>
+<p>Direct WebRTC works without any relay in most cases, especially when the server has a public IP. You only need <strong>TURN</strong> when players sit behind restrictive NATs (CGNAT, symmetric NAT) or their network blocks UDP.</p>
+<p><code>SimpleVoiceChatWebTurn</code> is an optional Paper plugin that runs and supervises <strong>coturn</strong> on the Minecraft server. It writes the coturn configuration, generates credentials, restarts the process on failure and hands the relay settings to the core through <code>TurnInfoProvider</code>, so browsers receive the ICE servers automatically.</p>
+<h3 id="requirements">Requirements</h3>
+<ul>
+<li>coturn installed on the host, e.g. <code>apt install coturn</code> (the module manages the process, it does not ship a relay itself).</li>
+<li>A <strong>public IP</strong> on the server (<code>publicIp</code> in the module config).</li>
+<li>Open ports: <code>3478</code> UDP/TCP for TURN, optionally <code>5349</code> TCP for TLS, and the <strong>relay range</strong> <code>49152-65535</code> UDP (configurable).</li>
+</ul>
+<h3 id="setup">Setup</h3>
+<ol>
+<li>Put <code>SimpleVoiceChatWebTurn-&lt;version&gt;.jar</code> into <code>plugins/</code>.</li>
+<li>Add <code>turn</code> to <code>modules.enabled</code> in <code>plugins/SimpleVoiceChatWeb/config.yml</code> and restart.</li>
+<li>Set <code>publicIp</code> in <code>plugins/SimpleVoiceChatWebTurn/config.yml</code>. Without it the module does not start coturn.</li>
+<li>Open the ports listed above. The browser then gets <code>turn:&lt;publicIp&gt;:3478?transport=udp|tcp</code> (and <code>turns:</code> with TLS) as ICE servers.</li>
+</ol>
+<p>The credential is generated on first start and stored in <code>turn-credentials.txt</code> (0600). <code>SVCWEB_TURN_CREDENTIAL</code> overrides it, <code>auth.username</code> defaults to <code>svcweb</code>. The credential is never logged.</p>
+<h3 id="own-or-external-coturn-without-the-module">Own or external coturn without the module</h3>
+<p>You can also run coturn yourself (or use an existing relay) and configure it directly in the core:</p>
+<table><thead><tr><th>Option</th><th>Default</th><th>Description</th></tr></thead><tbody><tr><td><code>turn.enabled</code></td><td><code>false</code></td><td>Use the following TURN settings for browsers</td></tr><tr><td><code>turn.urls</code></td><td><code>[]</code></td><td>TURN URLs, e.g. <code>turn:voice.example.com:3478?transport=udp</code></td></tr><tr><td><code>turn.username</code></td><td><code>&quot;&quot;</code></td><td>TURN username</td></tr><tr><td><code>turn.credential</code></td><td><code>&quot;&quot;</code></td><td>TURN credential</td></tr></tbody></table>
+<p>A registered <code>TurnInfoProvider</code> (for example from the TURN module) wins over these values. Without any TURN configuration the client falls back to a public STUN server only.</p>
+
+</section>
+<section class="doc-section">
 <h2 id="ports-and-firewall">Ports and firewall</h2>
 <table><thead><tr><th>Port</th><th>Protocol</th><th>Purpose</th></tr></thead><tbody><tr><td>25565</td><td>TCP</td><td>Minecraft game</td></tr><tr><td>24454</td><td>TCP</td><td>WebSocket signaling (<code>wss://</code>)</td></tr><tr><td>24454</td><td>UDP</td><td>SVC voice</td></tr><tr><td>443</td><td>TCP (outbound)</td><td>PeerJS signaling</td></tr></tbody></table>
 <pre data-lang="bash"><code class="language-bash"># UFW example
@@ -217,6 +241,6 @@ ufw enable</code></pre>
             <ul id="toc"></ul>
         </nav>
     </div>
-    <script src="../assets/js/main.js?v=d3754f4"></script>
+    <script src="../assets/js/main.js?v=f570f3c"></script>
 </body>
 </html>

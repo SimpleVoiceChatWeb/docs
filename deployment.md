@@ -117,6 +117,40 @@ Datei: `plugins/SimpleVoiceChatWebFront/config.yml` (HOCON). Aufgeführt sind nu
 | `limits.upgradesPerMinutePerIp` | `30` | WebSocket-Upgrades pro Client-IP und Minute (`429` mit `Retry-After: 60`; `0` = aus) |
 | `limits.trustForwardedFor` | `false` | `X-Forwarded-For` nur von Loopback-Peer übernehmen |
 
+## TURN-Relay
+
+Direktes WebRTC funktioniert in den meisten Fällen ohne Relay, besonders wenn der Server eine öffentliche IP hat. **TURN** brauchst du nur, wenn Spieler hinter restriktiven NATs sitzen (CGNAT, symmetrisches NAT) oder ihr Netz UDP sperrt.
+
+`SimpleVoiceChatWebTurn` ist ein optionales Paper-Plugin, das **coturn** auf dem Minecraft-Server betreibt und überwacht. Es schreibt die coturn-Konfiguration, erzeugt Zugangsdaten, startet den Prozess bei Fehlern neu und übergibt die Relay-Einstellungen über `TurnInfoProvider` an den Core, damit Browser die ICE-Server automatisch erhalten.
+
+### Voraussetzungen
+
+- coturn auf dem Host installiert, z. B. `apt install coturn` (das Modul verwaltet den Prozess, es enthält selbst kein Relay).
+- Eine **öffentliche IP** auf dem Server (`publicIp` in der Modul-Config).
+- Offene Ports: `3478` UDP/TCP für TURN, optional `5349` TCP für TLS und die **Relay-Range** `49152-65535` UDP (konfigurierbar).
+
+### Einrichtung
+
+1. `SimpleVoiceChatWebTurn-<version>.jar` nach `plugins/` legen.
+2. `turn` zu `modules.enabled` in `plugins/SimpleVoiceChatWeb/config.yml` hinzufügen und neu starten.
+3. `publicIp` in `plugins/SimpleVoiceChatWebTurn/config.yml` setzen. Ohne diesen Wert startet das Modul coturn nicht.
+4. Die oben genannten Ports öffnen. Der Browser erhält dann `turn:<publicIp>:3478?transport=udp|tcp` (und `turns:` mit TLS) als ICE-Server.
+
+Das Credential wird beim ersten Start erzeugt und in `turn-credentials.txt` (0600) gespeichert. `SVCWEB_TURN_CREDENTIAL` überschreibt es, `auth.username` ist standardmäßig `svcweb`. Das Credential wird nie geloggt.
+
+### Eigenen oder externen coturn ohne Modul
+
+Du kannst coturn auch selbst betreiben (oder ein vorhandenes Relay nutzen) und direkt im Core konfigurieren:
+
+| Option | Default | Beschreibung |
+|--------|---------|--------------|
+| `turn.enabled` | `false` | Die folgenden TURN-Einstellungen für Browser verwenden |
+| `turn.urls` | `[]` | TURN-URLs, z. B. `turn:voice.example.com:3478?transport=udp` |
+| `turn.username` | `""` | TURN-Benutzername |
+| `turn.credential` | `""` | TURN-Credential |
+
+Ein registrierter `TurnInfoProvider` (z. B. vom TURN-Modul) hat Vorrang vor diesen Werten. Ohne jede TURN-Konfiguration nutzt der Client nur einen öffentlichen STUN-Server.
+
 ## Ports und Firewall
 
 | Port | Protokoll | Zweck |
