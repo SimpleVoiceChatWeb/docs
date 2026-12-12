@@ -75,6 +75,32 @@ Mit `peerjs.enabled=true` werden Einladungscodes über den konfigurierten PeerSe
 
 Secrets gehören in die Umgebung, nicht in die Datei. Für `tls.keystorePassword` die Env-Variante nutzen; `auth.jwtSecret` darf leer bleiben und wird beim Start erzeugt.
 
+## Resource Pack
+
+Das Vanilla-Voice-Menü (`/voicechat menu`) verwendet die **originalen Simple Voice Chat Icons** (MIT-Lizenz, Max Henkel). Es wird öffentlich über GitHub Pages ausgeliefert:
+
+```
+https://simplevoicechatweb.github.io/assets/resource-packs/voice-menu/latest/resourcepack.zip
+```
+
+Um es Spielern beim Join anzubieten, in `plugins/SimpleVoiceChatWeb/config.yml` setzen:
+
+| Option | Default | Beschreibung |
+|--------|---------|--------------|
+| `resourcePack.url` | `""` | URL des Resource Packs; leer = kein Angebot |
+| `resourcePack.sha1` | `""` | SHA-1 der Zip (optional, aus `pack.json`) |
+| `resourcePack.required` | `false` | `true` = Spieler müssen das Pack akzeptieren |
+
+```yaml
+resourcePack {
+  url = "https://simplevoicechatweb.github.io/assets/resource-packs/voice-menu/latest/resourcepack.zip"
+  sha1 = "<sha1 aus pack.json>"
+  required = false
+}
+```
+
+Das Pack ist standardmäßig optional: Spieler können es ablehnen und sehen trotzdem ein textbasiertes Menü mit Vanilla-Items. Das Menü zeigt Gruppen mit Spielerköpfen, Mikrofon- und Lautsprecher-Schalter (Browser-Mute/Deafen), Lautstärke und Einstellungen. Jede veröffentlichte Version bleibt unter `resource-packs/voice-menu/<version>/` erhalten, mit `latest/` als stabilem Alias.
+
 ## Webend Build-Variablen
 
 Datei: `webend/.env` (nicht committen!). Öffentliche PeerServer-Werte für den

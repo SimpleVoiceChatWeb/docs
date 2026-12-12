@@ -100,6 +100,12 @@ nc -zuv DEINE_OEFFENTLICHE_IP 24454   # nur für Mod-Spieler
 | `/voicechat join <Gruppen-ID>` | Browser-Spieler | SVC-Gruppe betreten |
 | `/voicechat leave` | Browser-Spieler | Gruppe verlassen |
 | `/voicechat test` | Browser-Spieler | Verbindungs- und Mute-Status anzeigen |
+| `/voicechat menu` | Spieler | Öffnet das Inventar-Menü im SVC-Design (Gruppen, Mute, Deafen, Lautstärke, Einstellungen) |
+| `/voicechat group list` | Spieler | SVC-Gruppen auflisten |
+| `/voicechat group create <name> [type] [password]` | Spieler | SVC-Gruppe erstellen und beitreten |
+| `/voicechat group join <id|name> [password]` | Spieler | SVC-Gruppe beitreten (mit Passwort, falls nötig) |
+| `/voicechat group leave` | Spieler | Aktuelle Gruppe verlassen |
+| `/voicechat volume <player> <0-200>` | Spieler | Lautstärke für einen Browser-Spieler (Prozent, 0 = stumm) |
 
 Mod-Spieler behalten ihre originalen `/voicechat`-Befehle - das Plugin fängt
 nur Browser-Sitzungen ab und reicht den Rest an die Mod durch.

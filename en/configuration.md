@@ -75,6 +75,32 @@ Older releases wrote options such as `web.corsAllowedOrigins`, `webrtc.port`, `s
 
 Keep secrets in the environment, not in the file. Use the env variant for `tls.keystorePassword`; `auth.jwtSecret` may stay empty and is generated at startup.
 
+## Resource pack
+
+The vanilla voice menu (`/voicechat menu`) uses the **original Simple Voice Chat icons** (MIT license, Max Henkel). It is served publicly through GitHub Pages:
+
+```
+https://simplevoicechatweb.github.io/assets/resource-packs/voice-menu/latest/resourcepack.zip
+```
+
+To offer it to players when they join, set in `plugins/SimpleVoiceChatWeb/config.yml`:
+
+| Option | Default | Description |
+|--------|---------|-------------|
+| `resourcePack.url` | `""` | URL of the resource pack; empty = no offer |
+| `resourcePack.sha1` | `""` | SHA-1 of the zip (optional, from `pack.json`) |
+| `resourcePack.required` | `false` | `true` = players must accept the pack to join |
+
+```yaml
+resourcePack {
+  url = "https://simplevoicechatweb.github.io/assets/resource-packs/voice-menu/latest/resourcepack.zip"
+  sha1 = "<sha1 from pack.json>"
+  required = false
+}
+```
+
+The pack is optional by default: players can decline it and still see a text-based menu with vanilla items. The menu shows groups with member heads, microphone and speaker toggles (browser mute/deafen), volume and settings. Every released version is kept under `resource-packs/voice-menu/<version>/` with `latest/` as the stable alias.
+
 ## Webend build variables
 
 File: `webend/.env` (never commit!). Public PeerServer values for the Pages

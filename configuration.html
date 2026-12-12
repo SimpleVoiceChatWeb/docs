@@ -19,7 +19,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="assets/css/main.css?v=541d30e">
+    <link rel="stylesheet" href="assets/css/main.css?v=c803b3d">
 </head>
 <body>
     <a href="#main-content" class="skip-link">Zum Hauptinhalt springen</a>
@@ -61,7 +61,7 @@
 <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
 <line x1="12" y1="19" x2="12" y2="22"/>
 </svg><span>SimpleVoiceChatWeb</span></a>
-            <p class="sidebar-version">Alpha · <a class="commit-badge" href="https://github.com/SimpleVoiceChatWeb/webend/commit/541d30e" target="_blank" rel="noopener" title="SimpleVoiceChatWeb Dokumentation - Startseite: 541d30e">541d30e</a></p>
+            <p class="sidebar-version">Alpha · <a class="commit-badge" href="https://github.com/SimpleVoiceChatWeb/webend/commit/c803b3d" target="_blank" rel="noopener" title="SimpleVoiceChatWeb Dokumentation - Startseite: c803b3d">c803b3d</a></p>
             <nav class="side-nav-wrap" aria-label="Auf dieser Seite">
 <p class="nav-label">Übersicht</p>
 <div class="side-nav">
@@ -137,6 +137,20 @@
 
 </section>
 <section class="doc-section">
+<h2 id="resource-pack">Resource Pack</h2>
+<p>Das Vanilla-Voice-Menü (<code>/voicechat menu</code>) verwendet die <strong>originalen Simple Voice Chat Icons</strong> (MIT-Lizenz, Max Henkel). Es wird öffentlich über GitHub Pages ausgeliefert:</p>
+<pre data-lang="text"><code class="language-text">https://simplevoicechatweb.github.io/assets/resource-packs/voice-menu/latest/resourcepack.zip</code></pre>
+<p>Um es Spielern beim Join anzubieten, in <code>plugins/SimpleVoiceChatWeb/config.yml</code> setzen:</p>
+<table><thead><tr><th>Option</th><th>Default</th><th>Beschreibung</th></tr></thead><tbody><tr><td><code>resourcePack.url</code></td><td><code>&quot;&quot;</code></td><td>URL des Resource Packs; leer = kein Angebot</td></tr><tr><td><code>resourcePack.sha1</code></td><td><code>&quot;&quot;</code></td><td>SHA-1 der Zip (optional, aus <code>pack.json</code>)</td></tr><tr><td><code>resourcePack.required</code></td><td><code>false</code></td><td><code>true</code> = Spieler müssen das Pack akzeptieren</td></tr></tbody></table>
+<pre data-lang="yaml"><code class="language-yaml">resourcePack {
+  url = &quot;https://simplevoicechatweb.github.io/assets/resource-packs/voice-menu/latest/resourcepack.zip&quot;
+  sha1 = &quot;&lt;sha1 aus pack.json&gt;&quot;
+  required = false
+}</code></pre>
+<p>Das Pack ist standardmäßig optional: Spieler können es ablehnen und sehen trotzdem ein textbasiertes Menü mit Vanilla-Items. Das Menü zeigt Gruppen mit Spielerköpfen, Mikrofon- und Lautsprecher-Schalter (Browser-Mute/Deafen), Lautstärke und Einstellungen. Jede veröffentlichte Version bleibt unter <code>resource-packs/voice-menu/&lt;version&gt;/</code> erhalten, mit <code>latest/</code> als stabilem Alias.</p>
+
+</section>
+<section class="doc-section">
 <h2 id="webend-build-variablen">Webend Build-Variablen</h2>
 <p>Datei: <code>webend/.env</code> (nicht committen!). Öffentliche PeerServer-Werte für den</p>
 <p>Pages-Build, siehe <a href="deployment.html">Deployment</a>:</p>
@@ -179,6 +193,6 @@ VITE_PEERJS_KEY=peerjs</code></pre>
             <ul id="toc"></ul>
         </nav>
     </div>
-    <script src="assets/js/main.js?v=541d30e"></script>
+    <script src="assets/js/main.js?v=c803b3d"></script>
 </body>
 </html>
