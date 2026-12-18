@@ -37,7 +37,7 @@ Invite links have the form `<web.clientUrl>?code=<10 characters>`; when `web.sig
 |--------|---------|--------------|
 | `auth.codeTtlSeconds` | `300` | Invite code validity (seconds) |
 | `auth.jwtTtlSeconds` | `86400` | JWT validity (seconds) |
-| `auth.jwtSecret` | `""` | HS256 secret - set a fixed value to keep sessions across restarts |
+| `auth.jwtSecret` | `""` | HS256 secret - set a fixed value to preserve signature validity; code-bound sessions must be relinked after restart |
 
 ### Modules
 

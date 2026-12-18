@@ -9,7 +9,7 @@ lead: Vom leeren Server zum ersten Browser-Anruf in 5 Minuten.
 | Komponente | Anforderung |
 |------------|-------------|
 | Minecraft Server | Paper 26.2 |
-| Simple Voice Chat | `voicechat-bukkit-2.6.21.jar` (oder neuer) im `plugins/`-Ordner |
+| Simple Voice Chat | `voicechat-bukkit-2.6.21.jar` (neuere Versionen nicht garantiert) im `plugins/`-Ordner |
 | ProtocolLib | `ProtocolLib.jar` im `plugins/`-Ordner (harte Abhängigkeit) |
 | Java | 21 zum Bauen, 25 zum Laufen |
 | Ports | 25565 (TCP), 24454 (TCP; UDP nur mit Mod-Spielern) |

@@ -37,7 +37,7 @@ Einladungslinks haben die Form `<web.clientUrl>?code=<10 Zeichen>`; ist `web.sig
 |--------|---------|--------------|
 | `auth.codeTtlSeconds` | `300` | Gültigkeit des Einladungscodes (Sekunden) |
 | `auth.jwtTtlSeconds` | `86400` | Gültigkeit des JWT (Sekunden) |
-| `auth.jwtSecret` | `""` | HS256-Secret - fester Wert erhält Sitzungen über Neustarts |
+| `auth.jwtSecret` | `""` | HS256-Secret - fester Wert erhält die Signaturgültigkeit; code-gebundene Sitzungen müssen nach Neustart neu verknüpft werden |
 
 ### Module
 

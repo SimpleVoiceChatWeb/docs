@@ -75,6 +75,17 @@ SimpleVoiceChatWeb/
 ## Quick access
 
 ::: cards
+### [Release & installation](release.html)
+
+Alpha status and manual operation.
+
+### [Privacy](privacy.html)
+
+Data flows and operator responsibilities.
+
+### [Compatibility](compatibility.html)
+
+Tested matrix and platform notes.
 ### [Quickstart](quickstart.html)
 
 Voice chat running in 5 minutes - install the plugin, generate a code, connect.

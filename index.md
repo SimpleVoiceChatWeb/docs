@@ -74,6 +74,17 @@ SimpleVoiceChatWeb/
 ## Schnellzugriff
 
 ::: cards
+### [Release & Installation](release.html)
+
+Alpha-Status und manueller Betrieb.
+
+### [Datenschutz](privacy.html)
+
+Datenflüsse und Betreiberverantwortung.
+
+### [Kompatibilität](compatibility.html)
+
+Getestete Matrix und Plattformhinweise.
 ### [Schnellstart](quickstart.html)
 
 In 5 Minuten zum laufenden Voice Chat - Plugin installieren, Code generieren, verbinden.

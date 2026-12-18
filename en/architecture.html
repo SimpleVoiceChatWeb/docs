@@ -19,7 +19,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../assets/css/main.css?v=c803b3d">
+    <link rel="stylesheet" href="../assets/css/main.css?v=d958efa">
 </head>
 <body>
     <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -61,7 +61,7 @@
 <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
 <line x1="12" y1="19" x2="12" y2="22"/>
 </svg><span>SimpleVoiceChatWeb</span></a>
-            <p class="sidebar-version">Alpha · <a class="commit-badge" href="https://github.com/SimpleVoiceChatWeb/webend/commit/c803b3d" target="_blank" rel="noopener" title="SimpleVoiceChatWeb documentation - home: c803b3d">c803b3d</a></p>
+            <p class="sidebar-version">Alpha · <a class="commit-badge" href="https://github.com/SimpleVoiceChatWeb/webend/commit/d958efa" target="_blank" rel="noopener" title="SimpleVoiceChatWeb documentation - home: d958efa">d958efa</a></p>
             <nav class="side-nav-wrap" aria-label="On this page">
 <p class="nav-label">Guide</p>
 <div class="side-nav">
@@ -72,17 +72,20 @@
 <p class="nav-label">Understand</p>
 <div class="side-nav">
 <a href="architecture.html" class="active">Architecture</a>
+<a href="privacy.html">Privacy</a>
 <a href="peerjs.html">PeerJS & TURN</a>
 </div>
 <p class="nav-label">Operate</p>
 <div class="side-nav">
 <a href="deployment.html">Deployment</a>
 <a href="configuration.html">Configuration</a>
+<a href="release.html">Release</a>
 <a href="troubleshooting.html">Troubleshooting</a>
 </div>
 <p class="nav-label">Reference</p>
 <div class="side-nav">
 <a href="api.html">API Reference</a>
+<a href="compatibility.html">Compatibility</a>
 </div>
             </nav>
             <div class="sidebar-footer">
@@ -186,31 +189,13 @@
 <section class="doc-section">
 <h2 id="sessions-and-security">Sessions and security</h2>
 <ul>
-<li>One code = one session (<code>/voice link</code> codes are single-use, 5 minute TTL).</li>
+<li>One code = one session (single-use, 5 minute TTL); in direct mode the first JOIN spends it within 60 seconds of VERIFY.</li>
+<li>One bridge per player; a new code closes the old session. Quit frees it immediately.</li>
+<li>OP gate: /voice link requires OP; /voice link force unlocks once.</li>
+<li>JWT (HS256) with voice scope and configurable TTL (default 24 h); the same token allows reconnects while its code-bound session remains active.</li>
+<li>Rate limit: 5 codes/minute/player; direct-mode VERIFY is separately limited to 10/minute per client IP.</li>
+<li>An empty secret is regenerated at each start. A fixed auth.jwtSecret preserves JWT signature validity, but not code-session binding: after every server restart, players must run /voice link again and reconnect.</li>
 </ul>
-<p>In direct mode the first <code>join</code> spends the code - within 60 seconds of</p>
-<p><code>verify</code>.</p>
-<ul>
-<li>One bridge per player (<code>SingleSessionGuard</code>); a second code closes the old</li>
-</ul>
-<p>session instead of failing. Quit frees immediately.</p>
-<ul>
-<li>OP gate: no <code>/voice link</code> without OP (hint at the mod), `/voice link</li>
-</ul>
-<p>force` unlocks once.</p>
-<ul>
-<li>JWT (HS256) with <code>voice</code> scope for the WebSocket path; <code>verify</code> returns a</li>
-</ul>
-<p>session token with TTL <code>auth.jwtTtlSeconds</code> (default 24 h). Reconnects with</p>
-<p>the same token are allowed until it expires.</p>
-<ul>
-<li>Rate limit: 5 codes/minute/player for <code>/voice link</code>; the <code>verify</code> limit in</li>
-</ul>
-<p>direct mode is separate at 10/minute per client IP.</p>
-<ul>
-<li>An empty <code>auth.jwtSecret</code> is generated <strong>ephemerally</strong> per start - a restart</li>
-</ul>
-<p>ends all sessions. Set a fixed value for persistence.</p>
 
 </section>
 <section class="doc-section">
@@ -225,7 +210,7 @@
 </section>
 <nav class="pager" aria-label="Keep reading">
 <a class="pager-prev" href="tools.html"><span>← Back</span><strong>Tools</strong></a>
-<a class="pager-next" href="peerjs.html"><span>Next →</span><strong>PeerJS & TURN</strong></a>
+<a class="pager-next" href="privacy.html"><span>Next →</span><strong>Privacy</strong></a>
 </nav>
             <footer class="article-footer"><span>Open source under MIT license.</span><a href="https://github.com/SimpleVoiceChatWeb/webend/tree/main/docs" target="_blank" rel="noopener">Markdown sources for agents</a></footer>
         </article>
@@ -241,6 +226,6 @@
             <ul id="toc"></ul>
         </nav>
     </div>
-    <script src="../assets/js/main.js?v=c803b3d"></script>
+    <script src="../assets/js/main.js?v=d958efa"></script>
 </body>
 </html>

@@ -82,20 +82,12 @@ list polls every 5 seconds.
 
 ## Sessions and security
 
-- One code = one session (`/voice link` codes are single-use, 5 minute TTL).
-  In direct mode the first `join` spends the code - within 60 seconds of
-  `verify`.
-- One bridge per player (`SingleSessionGuard`); a second code closes the old
-  session instead of failing. Quit frees immediately.
-- OP gate: no `/voice link` without OP (hint at the mod), `/voice link
-  force` unlocks once.
-- JWT (HS256) with `voice` scope for the WebSocket path; `verify` returns a
-  session token with TTL `auth.jwtTtlSeconds` (default 24 h). Reconnects with
-  the same token are allowed until it expires.
-- Rate limit: 5 codes/minute/player for `/voice link`; the `verify` limit in
-  direct mode is separate at 10/minute per client IP.
-- An empty `auth.jwtSecret` is generated **ephemerally** per start - a restart
-  ends all sessions. Set a fixed value for persistence.
+- One code = one session (single-use, 5 minute TTL); in direct mode the first JOIN spends it within 60 seconds of VERIFY.
+- One bridge per player; a new code closes the old session. Quit frees it immediately.
+- OP gate: /voice link requires OP; /voice link force unlocks once.
+- JWT (HS256) with voice scope and configurable TTL (default 24 h); the same token allows reconnects while its code-bound session remains active.
+- Rate limit: 5 codes/minute/player; direct-mode VERIFY is separately limited to 10/minute per client IP.
+- An empty secret is regenerated at each start. A fixed auth.jwtSecret preserves JWT signature validity, but not code-session binding: after every server restart, players must run /voice link again and reconnect.
 
 ## Audio specs
 

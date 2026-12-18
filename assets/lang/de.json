@@ -31,6 +31,9 @@
     "api": "API Referenz",
     "configuration": "Konfiguration",
     "troubleshooting": "Troubleshooting",
-    "tools": "Werkzeuge"
+    "tools": "Werkzeuge",
+    "release": "Release",
+    "privacy": "Datenschutz",
+    "compatibility": "Kompatibilität"
   }
 }

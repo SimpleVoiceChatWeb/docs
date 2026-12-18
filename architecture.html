@@ -19,7 +19,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="assets/css/main.css?v=c803b3d">
+    <link rel="stylesheet" href="assets/css/main.css?v=d958efa">
 </head>
 <body>
     <a href="#main-content" class="skip-link">Zum Hauptinhalt springen</a>
@@ -61,7 +61,7 @@
 <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
 <line x1="12" y1="19" x2="12" y2="22"/>
 </svg><span>SimpleVoiceChatWeb</span></a>
-            <p class="sidebar-version">Alpha · <a class="commit-badge" href="https://github.com/SimpleVoiceChatWeb/webend/commit/c803b3d" target="_blank" rel="noopener" title="SimpleVoiceChatWeb Dokumentation - Startseite: c803b3d">c803b3d</a></p>
+            <p class="sidebar-version">Alpha · <a class="commit-badge" href="https://github.com/SimpleVoiceChatWeb/webend/commit/d958efa" target="_blank" rel="noopener" title="SimpleVoiceChatWeb Dokumentation - Startseite: d958efa">d958efa</a></p>
             <nav class="side-nav-wrap" aria-label="Auf dieser Seite">
 <p class="nav-label">Übersicht</p>
 <div class="side-nav">
@@ -72,17 +72,20 @@
 <p class="nav-label">Verstehen</p>
 <div class="side-nav">
 <a href="architecture.html" class="active">Architektur</a>
+<a href="privacy.html">Datenschutz</a>
 <a href="peerjs.html">PeerJS & TURN</a>
 </div>
 <p class="nav-label">Betreiben</p>
 <div class="side-nav">
 <a href="deployment.html">Deployment</a>
 <a href="configuration.html">Konfiguration</a>
+<a href="release.html">Release</a>
 <a href="troubleshooting.html">Troubleshooting</a>
 </div>
 <p class="nav-label">Referenz</p>
 <div class="side-nav">
 <a href="api.html">API Referenz</a>
+<a href="compatibility.html">Kompatibilität</a>
 </div>
             </nav>
             <div class="sidebar-footer">
@@ -187,31 +190,13 @@
 <section class="doc-section">
 <h2 id="sitzungen-und-sicherheit">Sitzungen und Sicherheit</h2>
 <ul>
-<li>Ein Code = eine Sitzung (<code>/voice link</code>-Codes sind einmalig, 5 Minuten TTL).</li>
+<li>Ein Code = eine Sitzung (einmalig, 5 Minuten TTL); im Direktmodus verbraucht der erste JOIN den Code innerhalb von 60 Sekunden nach VERIFY.</li>
+<li>Eine Brücke je Spieler; ein neuer Code schließt die alte Sitzung. Quit gibt sofort frei.</li>
+<li>OP-Gate: /voice link erfordert OP; /voice link force schaltet einmalig frei.</li>
+<li>JWT (HS256) mit voice-Scope und konfigurierbarer TTL (Default 24 h); derselbe Token erlaubt Reconnects, solange die code-gebundene Sitzung aktiv ist.</li>
+<li>Rate-Limit: 5 Codes/Minute/Spieler; VERIFY im Direktmodus separat 10/Minute pro Client-IP.</li>
+<li>Ein leeres Secret wird pro Start neu erzeugt. Ein festes auth.jwtSecret erhält die Gültigkeit von JWT-Signaturen, aber nicht die Code-Sitzungsbindung: Nach jedem Serverneustart müssen Spieler erneut /voice link ausführen und sich verbinden.</li>
 </ul>
-<p>Im Direktmodus verbraucht erst der erste <code>join</code> den Code - innerhalb von</p>
-<p>60 Sekunden nach <code>verify</code>.</p>
-<ul>
-<li>Eine Brücke je Spieler (<code>SingleSessionGuard</code>); ein zweiter Code schließt die</li>
-</ul>
-<p>alte Sitzung statt zu scheitern. Quit gibt sofort frei.</p>
-<ul>
-<li>OP-Gate: Ohne OP kein <code>/voice link</code> (Hinweis auf die Mod), `/voice link</li>
-</ul>
-<p>force` schaltet einmalig frei.</p>
-<ul>
-<li>JWT (HS256) mit <code>voice</code>-Scope für den WebSocket-Pfad; <code>verify</code> liefert ein</li>
-</ul>
-<p>Session-Token mit TTL <code>auth.jwtTtlSeconds</code> (Default 24 h). Reconnects mit</p>
-<p>demselben Token sind erlaubt, bis es abläuft.</p>
-<ul>
-<li>Rate-Limit: 5 Codes/Minute/Spieler für <code>/voice link</code>; das <code>verify</code>-Limit im</li>
-</ul>
-<p>Direktmodus liegt separat bei 10/Minute pro Client-IP.</p>
-<ul>
-<li>Leeres <code>auth.jwtSecret</code> wird pro Start <strong>flüchtig</strong> erzeugt - ein Neustart</li>
-</ul>
-<p>beendet alle Sitzungen. Für Persistenz einen festen Wert setzen.</p>
 
 </section>
 <section class="doc-section">
@@ -226,7 +211,7 @@
 </section>
 <nav class="pager" aria-label="Weiterblättern">
 <a class="pager-prev" href="tools.html"><span>← Zurück</span><strong>Werkzeuge</strong></a>
-<a class="pager-next" href="peerjs.html"><span>Weiter →</span><strong>PeerJS & TURN</strong></a>
+<a class="pager-next" href="privacy.html"><span>Weiter →</span><strong>Datenschutz</strong></a>
 </nav>
             <footer class="article-footer"><span>Open Source unter MIT Lizenz.</span><a href="https://github.com/SimpleVoiceChatWeb/webend/tree/main/docs" target="_blank" rel="noopener">Markdown-Quellen für Agents</a></footer>
         </article>
@@ -242,6 +227,6 @@
             <ul id="toc"></ul>
         </nav>
     </div>
-    <script src="assets/js/main.js?v=c803b3d"></script>
+    <script src="assets/js/main.js?v=d958efa"></script>
 </body>
 </html>

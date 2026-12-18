@@ -83,20 +83,12 @@ auf 16 Zeichen. Die Webend-Liste pollt alle 5 Sekunden.
 
 ## Sitzungen und Sicherheit
 
-- Ein Code = eine Sitzung (`/voice link`-Codes sind einmalig, 5 Minuten TTL).
-  Im Direktmodus verbraucht erst der erste `join` den Code - innerhalb von
-  60 Sekunden nach `verify`.
-- Eine Brücke je Spieler (`SingleSessionGuard`); ein zweiter Code schließt die
-  alte Sitzung statt zu scheitern. Quit gibt sofort frei.
-- OP-Gate: Ohne OP kein `/voice link` (Hinweis auf die Mod), `/voice link
-  force` schaltet einmalig frei.
-- JWT (HS256) mit `voice`-Scope für den WebSocket-Pfad; `verify` liefert ein
-  Session-Token mit TTL `auth.jwtTtlSeconds` (Default 24 h). Reconnects mit
-  demselben Token sind erlaubt, bis es abläuft.
-- Rate-Limit: 5 Codes/Minute/Spieler für `/voice link`; das `verify`-Limit im
-  Direktmodus liegt separat bei 10/Minute pro Client-IP.
-- Leeres `auth.jwtSecret` wird pro Start **flüchtig** erzeugt - ein Neustart
-  beendet alle Sitzungen. Für Persistenz einen festen Wert setzen.
+- Ein Code = eine Sitzung (einmalig, 5 Minuten TTL); im Direktmodus verbraucht der erste JOIN den Code innerhalb von 60 Sekunden nach VERIFY.
+- Eine Brücke je Spieler; ein neuer Code schließt die alte Sitzung. Quit gibt sofort frei.
+- OP-Gate: /voice link erfordert OP; /voice link force schaltet einmalig frei.
+- JWT (HS256) mit voice-Scope und konfigurierbarer TTL (Default 24 h); derselbe Token erlaubt Reconnects, solange die code-gebundene Sitzung aktiv ist.
+- Rate-Limit: 5 Codes/Minute/Spieler; VERIFY im Direktmodus separat 10/Minute pro Client-IP.
+- Ein leeres Secret wird pro Start neu erzeugt. Ein festes auth.jwtSecret erhält die Gültigkeit von JWT-Signaturen, aber nicht die Code-Sitzungsbindung: Nach jedem Serverneustart müssen Spieler erneut /voice link ausführen und sich verbinden.
 
 ## Audio-Spezifikationen
 

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0e0e0e">
+    <meta name="description" content="Welche Verbindungs- und Sitzungsdaten SimpleVoiceChatWeb verarbeitet.">
+    <title>Datenschutz und Datenfluss - SimpleVoiceChatWeb</title>
+    <link rel="canonical" href="https://SimpleVoiceChatWeb.github.io/docs/privacy.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="SimpleVoiceChatWeb">
+    <meta property="og:locale" content="de_DE">
+    <meta property="og:title" content="Datenschutz und Datenfluss - SimpleVoiceChatWeb">
+    <meta property="og:description" content="Welche Verbindungs- und Sitzungsdaten SimpleVoiceChatWeb verarbeitet.">
+    <meta property="og:url" content="https://SimpleVoiceChatWeb.github.io/docs/privacy.html">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Datenschutz und Datenfluss - SimpleVoiceChatWeb">
+    <meta name="twitter:description" content="Welche Verbindungs- und Sitzungsdaten SimpleVoiceChatWeb verarbeitet.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/main.css?v=d958efa">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Zum Hauptinhalt springen</a>
+    <div class="mobile-header">
+        <a href="index.html" class="brand" aria-label="SimpleVoiceChatWeb Dokumentation - Startseite"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+<path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+<path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+<line x1="12" y1="19" x2="12" y2="22"/>
+</svg><span>SimpleVoiceChatWeb</span></a>
+        <div class="mobile-actions">
+            <details class="language-picker">
+<summary><span>Deutsch</span></summary>
+<div class="language-picker-body">
+<a href="privacy.html" aria-current="true">Deutsch</a>
+<a href="en/privacy.html">English</a>
+</div>
+</details>
+            <button class="theme-toggle" type="button" aria-label="Thema umschalten"><svg class="moon-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+</svg>
+<svg class="sun-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+<circle cx="12" cy="12" r="5"></circle>
+<line x1="12" y1="1" x2="12" y2="3"></line>
+<line x1="12" y1="21" x2="12" y2="23"></line>
+<line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+<line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+<line x1="1" y1="12" x2="3" y2="12"></line>
+<line x1="21" y1="12" x2="23" y2="12"></line>
+<line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+<line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+</svg></button>
+            <button class="menu-button" type="button" aria-expanded="false" aria-controls="sidebar">Menü</button>
+        </div>
+    </div>
+    <div class="docs-layout">
+        <aside class="sidebar" id="sidebar" aria-label="Auf dieser Seite">
+            <a href="index.html" class="brand" aria-label="SimpleVoiceChatWeb Dokumentation - Startseite"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+<path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+<path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+<line x1="12" y1="19" x2="12" y2="22"/>
+</svg><span>SimpleVoiceChatWeb</span></a>
+            <p class="sidebar-version">Alpha · <a class="commit-badge" href="https://github.com/SimpleVoiceChatWeb/webend/commit/d958efa" target="_blank" rel="noopener" title="SimpleVoiceChatWeb Dokumentation - Startseite: d958efa">d958efa</a></p>
+            <nav class="side-nav-wrap" aria-label="Auf dieser Seite">
+<p class="nav-label">Übersicht</p>
+<div class="side-nav">
+<a href="index.html">Start</a>
+<a href="quickstart.html">Schnellstart</a>
+<a href="tools.html">Werkzeuge</a>
+</div>
+<p class="nav-label">Verstehen</p>
+<div class="side-nav">
+<a href="architecture.html">Architektur</a>
+<a href="privacy.html" class="active">Datenschutz</a>
+<a href="peerjs.html">PeerJS & TURN</a>
+</div>
+<p class="nav-label">Betreiben</p>
+<div class="side-nav">
+<a href="deployment.html">Deployment</a>
+<a href="configuration.html">Konfiguration</a>
+<a href="release.html">Release</a>
+<a href="troubleshooting.html">Troubleshooting</a>
+</div>
+<p class="nav-label">Referenz</p>
+<div class="side-nav">
+<a href="api.html">API Referenz</a>
+<a href="compatibility.html">Kompatibilität</a>
+</div>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="/app/#/" target="_blank" rel="noopener">Web-App</a>
+                <a href="https://github.com/SimpleVoiceChatWeb" target="_blank" rel="noopener">GitHub</a>
+                <a href="https://github.com/SimpleVoiceChatWeb/issues" target="_blank" rel="noopener">Issues</a>
+                <button class="theme-toggle" type="button" aria-label="Thema umschalten"><svg class="moon-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+</svg>
+<svg class="sun-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+<circle cx="12" cy="12" r="5"></circle>
+<line x1="12" y1="1" x2="12" y2="3"></line>
+<line x1="12" y1="21" x2="12" y2="23"></line>
+<line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+<line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+<line x1="1" y1="12" x2="3" y2="12"></line>
+<line x1="21" y1="12" x2="23" y2="12"></line>
+<line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+<line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+</svg></button>
+            </div>
+        </aside>
+        <article class="article content" role="main" id="main-content">
+            <nav class="breadcrumbs" aria-label="Docs"><a href="index.html">Docs</a><span aria-hidden="true">/</span><strong>Datenschutz</strong></nav>
+            <header class="article-header">
+                <p class="eyebrow">Verstehen</p>
+                <h1>Datenschutz und Datenfluss</h1>
+                <p class="lead">Eine praktische Übersicht für Serverbetreiber und Spieler; keine rechtliche Zusicherung.</p>
+            </header>
+            <div class="notice notice-alpha" role="note"><strong>Alpha</strong><span>Diese Dokumentation und das gesamte System befinden sich in aktiver Entwicklung - Verhalten kann sich ändern.</span> <a href="https://github.com/SimpleVoiceChatWeb/issues" target="_blank" rel="noopener">Issues</a></div>
+<section class="doc-section">
+<h2 id="spieler--und-verbindungsdaten">Spieler- und Verbindungsdaten</h2>
+<p>Der Server ordnet eine Sitzung der Spieler-UUID und dem Spielernamen zu. Für Verbindung, Rate-Limits und Diagnose wird die Client-IP verarbeitet. Hinter einem vertrauenswürdigen lokalen Proxy können weitergeleitete Header wie <code>X-Forwarded-For</code> die ermittelte Adresse beeinflussen; vertraue solchen Headern nur von kontrollierten Proxies. Verbindungs-, Fehler- und Rate-Limit-Ereignisse können in Server- und Proxy-Logs erscheinen.</p>
+
+</section>
+<section class="doc-section">
+<h2 id="einladung-und-sitzung">Einladung und Sitzung</h2>
+<p><code>/voice link</code> erzeugt einen einmal verwendbaren Einladungscode mit fünf Minuten Laufzeit. Nach dem Einlösen hält ausschließlich der Minecraft-Server die code-gebundene Sitzungsbindung im Arbeitsspeicher – sowohl bei direkt code-gebundenen Sitzungen als auch bei PeerJS-Einladungen. Je nach Anmeldeoption speichert der Browser das JWT in <code>sessionStorage</code> nur für die Sitzung oder dauerhaft in <code>localStorage</code> auf dem Gerät. Nach einem Serverneustart ist diese Sitzungsbindung absichtlich nicht persistent: Spieler müssen bei beiden Verbindungswegen erneut <code>/voice link</code> verwenden und sich neu verbinden. Ein festes JWT-Secret bewahrt die Gültigkeit von Signaturen, stellt aber die verworfene Code-Sitzungsbindung nicht wieder her.</p>
+
+</section>
+<section class="doc-section">
+<h2 id="signaling-stun-und-turn">Signaling, STUN und TURN</h2>
+<p>Im Direktmodus signalisiert der Browser über den konfigurierten WebSocket-Server. Im PeerJS-Modus läuft Signaling standardmäßig über <code>0.peerjs.com</code>; dieser Dienst kann Verbindungsmetadaten wie IP-Adressen und Peer-IDs sehen, nicht den verschlüsselten WebRTC-Audiostream. STUN kann Client-IP- und Netzwerkmetadaten sehen, wenn ICE-Kandidaten ermittelt werden. TURN ist optional: wenn ein Relay nötig und konfiguriert ist, sieht der TURN-Betreiber Teilnehmeradressen, Zeitpunkte und übertragene Datenmengen. WebRTC-Medien sind transportverschlüsselt; wähle Relay- und Signaling-Anbieter entsprechend deinem Einsatz.</p>
+
+</section>
+<section class="doc-section">
+<h2 id="hosting-und-verantwortung">Hosting und Verantwortung</h2>
+<p>Web-App und Dokumentation können als statische GitHub-Pages-Dateien ausgeliefert werden; dafür sind keine Benutzerkonten erforderlich. In der Web-App gibt es keine Analytics. Dokumentationsseiten laden Google Fonts von <code>fonts.googleapis.com</code> und <code>fonts.gstatic.com</code>; Google kann dabei übliche Anfragemetadaten wie IP-Adresse und Referrer erhalten. Diese Anfragen für Drittanbieter-Ressourcen sind von Analytics-Tracking zu unterscheiden. Browser-Tools verarbeiten Eingaben lokal im Browser und senden sie nicht an einen Projektserver. Hosting-Anbieter können dennoch übliche Zugriffsmetadaten verarbeiten.</p>
+<p>Schütze lokale Secret- und Credential-Dateien mit restriktiven Dateiberechtigungen. Als Betreiber bist du für Zugriff, Aufbewahrung und Löschung deiner Server-/Proxy-Logs sowie für sichere Backups verantwortlich.</p>
+</section>
+<nav class="pager" aria-label="Weiterblättern">
+<a class="pager-prev" href="architecture.html"><span>← Zurück</span><strong>Architektur</strong></a>
+<a class="pager-next" href="peerjs.html"><span>Weiter →</span><strong>PeerJS & TURN</strong></a>
+</nav>
+            <footer class="article-footer"><span>Open Source unter MIT Lizenz.</span><a href="https://github.com/SimpleVoiceChatWeb/webend/tree/main/docs" target="_blank" rel="noopener">Markdown-Quellen für Agents</a></footer>
+        </article>
+        <nav class="toc" aria-label="Auf dieser Seite">
+            <details class="language-picker">
+<summary><span>Deutsch</span></summary>
+<div class="language-picker-body">
+<a href="privacy.html" aria-current="true">Deutsch</a>
+<a href="en/privacy.html">English</a>
+</div>
+</details>
+            <p class="toc-title">Auf dieser Seite</p>
+            <ul id="toc"></ul>
+        </nav>
+    </div>
+    <script src="assets/js/main.js?v=d958efa"></script>
+</body>
+</html>
