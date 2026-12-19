@@ -20,3 +20,68 @@ SimpleVoiceChatWeb is alpha software. There is currently no stable public source
 ## Build environment
 
 The plugin build requires Java 21. Current server runtime uses JDK 25; build JDK and runtime JDK are separate requirements. Build Front and TURN with the same toolchain as Core. Native WebRTC artifacts must be built separately for each operating system and architecture and supplied for the target system.
+
+## Create a release
+
+Release workflows run for pushed `v*` tags; pushing to `main` does not create a release. Start from a clean, up-to-date `main` in all repositories and make sure their tests pass. Use one version value throughout, for example:
+
+```bash
+VERSION=v1.0.0-alpha.1
+```
+
+`CORE_REPO_TOKEN` must be configured with read access to the `plugin-webserver` repository so the Core release can download the Front jar. Without this token, the Core release is still created, but its `modules.lock.json` is empty and no module is downloaded.
+
+Tag and publish `plugin-webserver` first, then wait for its release workflow to finish and confirm the release asset exists. These commands create annotated tags; run them from the parent directory where `VERSION` is set:
+
+```bash
+cd plugin-webserver
+git switch main
+git pull --ff-only
+git tag -a "$VERSION" -m "Release $VERSION"
+git push origin "$VERSION"
+```
+
+Check the workflow and release asset before continuing:
+
+```bash
+gh run list --repo SimpleVoiceChatWeb/plugin-webserver --limit 10
+gh release view "$VERSION" --repo SimpleVoiceChatWeb/plugin-webserver
+```
+
+Optionally publish `plugin-turn` next, using the same `VERSION`, and wait for its release to finish:
+
+```bash
+cd ../plugin-turn
+git switch main
+git pull --ff-only
+git tag -a "$VERSION" -m "Release $VERSION"
+git push origin "$VERSION"
+gh run list --repo SimpleVoiceChatWeb/plugin-turn --limit 10
+gh release view "$VERSION" --repo SimpleVoiceChatWeb/plugin-turn
+```
+
+Tag Core last. The Prepare release module lock step needs the already published Front jar to download:
+
+```bash
+cd ../plugin
+git switch main
+git pull --ff-only
+git tag -a "$VERSION" -m "Release $VERSION"
+git push origin "$VERSION"
+gh run list --repo SimpleVoiceChatWeb/plugin --limit 10
+gh release view "$VERSION" --repo SimpleVoiceChatWeb/plugin
+```
+
+After the Core workflow completes, verify the lock embedded in the fat jar (adjust the jar path or version if needed):
+
+```bash
+unzip -p build/libs/*-fat.jar modules.lock.json
+```
+
+The current workflow sets `prerelease: false`, so a tag such as `v1.0.0-alpha.1` initially creates a non-prerelease GitHub release. To mark that release as an actual alpha/prerelease after it exists, run:
+
+```bash
+gh release edit "$VERSION" --repo SimpleVoiceChatWeb/plugin --prerelease
+```
+
+Alternatively, change the workflow setting before tagging.

@@ -19,7 +19,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="assets/css/main.css?v=d958efa">
+    <link rel="stylesheet" href="assets/css/main.css?v=3c40700">
 </head>
 <body>
     <a href="#main-content" class="skip-link">Zum Hauptinhalt springen</a>
@@ -61,7 +61,7 @@
 <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
 <line x1="12" y1="19" x2="12" y2="22"/>
 </svg><span>SimpleVoiceChatWeb</span></a>
-            <p class="sidebar-version">Alpha · <a class="commit-badge" href="https://github.com/SimpleVoiceChatWeb/webend/commit/d958efa" target="_blank" rel="noopener" title="SimpleVoiceChatWeb Dokumentation - Startseite: d958efa">d958efa</a></p>
+            <p class="sidebar-version">Alpha · <a class="commit-badge" href="https://github.com/SimpleVoiceChatWeb/webend/commit/3c40700" target="_blank" rel="noopener" title="SimpleVoiceChatWeb Dokumentation - Startseite: 3c40700">3c40700</a></p>
             <nav class="side-nav-wrap" aria-label="Auf dieser Seite">
 <p class="nav-label">Übersicht</p>
 <div class="side-nav">
@@ -135,6 +135,43 @@
 <section class="doc-section">
 <h2 id="build-umgebung">Build-Umgebung</h2>
 <p>Der Plugin-Build benötigt Java 21. Der aktuelle Serverbetrieb erfolgt mit JDK 25; Build-JDK und Laufzeit-JDK sind getrennte Anforderungen. Front und TURN müssen mit derselben Toolchain wie der Core gebaut werden. Native WebRTC-Artefakte sind je Betriebssystem und Architektur separat zu bauen und passend zum Zielsystem bereitzustellen.</p>
+
+</section>
+<section class="doc-section">
+<h2 id="release-erstellen">Release erstellen</h2>
+<p>Die Release-Workflows laufen bei gepushten <code>v*</code>-Tags; ein Push auf <code>main</code> erstellt kein Release. Beginne in allen Repositories mit einem sauberen, aktuellen <code>main</code>-Branch und stelle sicher, dass die Tests erfolgreich sind. Verwende durchgehend einen Versionswert, zum Beispiel:</p>
+<pre data-lang="bash"><code class="language-bash">VERSION=v1.0.0-alpha.1</code></pre>
+<p><code>CORE_REPO_TOKEN</code> muss mit Lesezugriff auf das Repository <code>plugin-webserver</code> eingerichtet sein, damit der Core-Release das Front-Jar herunterladen kann. Fehlt dieses Token, wird der Core-Release trotzdem erstellt, aber <code>modules.lock.json</code> ist leer und es wird kein Modul heruntergeladen.</p>
+<p>Tagge und veröffentliche zuerst <code>plugin-webserver</code>. Warte, bis dessen Release-Workflow abgeschlossen ist, und prüfe, ob das Release-Artefakt vorhanden ist. Die Befehle erstellen annotierte Tags. Führe sie im übergeordneten Verzeichnis aus, in dem <code>VERSION</code> gesetzt wurde:</p>
+<pre data-lang="bash"><code class="language-bash">cd plugin-webserver
+git switch main
+git pull --ff-only
+git tag -a &quot;$VERSION&quot; -m &quot;Release $VERSION&quot;
+git push origin &quot;$VERSION&quot;</code></pre>
+<p>Prüfe Workflow und Release-Artefakt, bevor du fortfährst:</p>
+<pre data-lang="bash"><code class="language-bash">gh run list --repo SimpleVoiceChatWeb/plugin-webserver --limit 10
+gh release view &quot;$VERSION&quot; --repo SimpleVoiceChatWeb/plugin-webserver</code></pre>
+<p>Optional kannst du als Nächstes <code>plugin-turn</code> mit demselben <code>VERSION</code> veröffentlichen. Warte, bis dessen Release abgeschlossen ist:</p>
+<pre data-lang="bash"><code class="language-bash">cd ../plugin-turn
+git switch main
+git pull --ff-only
+git tag -a &quot;$VERSION&quot; -m &quot;Release $VERSION&quot;
+git push origin &quot;$VERSION&quot;
+gh run list --repo SimpleVoiceChatWeb/plugin-turn --limit 10
+gh release view &quot;$VERSION&quot; --repo SimpleVoiceChatWeb/plugin-turn</code></pre>
+<p>Tagge Core zuletzt. Der Schritt Prepare release module lock benötigt das bereits veröffentlichte Front-Jar zum Herunterladen:</p>
+<pre data-lang="bash"><code class="language-bash">cd ../plugin
+git switch main
+git pull --ff-only
+git tag -a &quot;$VERSION&quot; -m &quot;Release $VERSION&quot;
+git push origin &quot;$VERSION&quot;
+gh run list --repo SimpleVoiceChatWeb/plugin --limit 10
+gh release view &quot;$VERSION&quot; --repo SimpleVoiceChatWeb/plugin</code></pre>
+<p>Prüfe nach Abschluss des Core-Workflows den Lock im Fat-Jar (bei Bedarf Jar-Pfad oder Version anpassen):</p>
+<pre data-lang="bash"><code class="language-bash">unzip -p build/libs/*-fat.jar modules.lock.json</code></pre>
+<p>Der aktuelle Workflow setzt <code>prerelease: false</code>. Ein Tag wie <code>v1.0.0-alpha.1</code> erstellt daher zunächst ein GitHub-Release, das nicht als Vorabversion markiert ist. Um es nach der Erstellung als tatsächliches Alpha/Vorab-Release zu markieren, führe Folgendes aus:</p>
+<pre data-lang="bash"><code class="language-bash">gh release edit &quot;$VERSION&quot; --repo SimpleVoiceChatWeb/plugin --prerelease</code></pre>
+<p>Alternativ ändere die Workflow-Einstellung vor dem Taggen.</p>
 </section>
 <nav class="pager" aria-label="Weiterblättern">
 <a class="pager-prev" href="configuration.html"><span>← Zurück</span><strong>Konfiguration</strong></a>
@@ -154,6 +191,6 @@
             <ul id="toc"></ul>
         </nav>
     </div>
-    <script src="assets/js/main.js?v=d958efa"></script>
+    <script src="assets/js/main.js?v=3c40700"></script>
 </body>
 </html>
